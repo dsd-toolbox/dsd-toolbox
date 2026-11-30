@@ -7,14 +7,14 @@ scarletbook-rs, the usual semantic-versioning rules apply.
 
 This page summarises public release notes only. The sources are each project's `CHANGELOG.md`,
 its GitHub releases and its milestones; for any detail, they win. Newest first. The release column of the table is generated from the
-GitHub releases, so it shows the publish date; the sections below show the date in each project's changelog, which can differ by a day. The newest release is dated <!-- facts:latest-date repos=dsd-toolbox/sacdfs,dsd-toolbox/pysacd,dsd-toolbox/beets-pysacd,aclater/scarletbook-rs,dsd-toolbox/dsd2pcm-rs,dsd-toolbox/dsd-measure,dsd-toolbox/dsd-upsample-rs,dsd-toolbox/dsdup-gst,dsd-toolbox/ffmpeg-dsf -->2026-11-25<!-- /facts -->.
+GitHub releases, so it shows the publish date; the sections below show the date in each project's changelog, which can differ by a day. The newest release is dated <!-- facts:latest-date repos=dsd-toolbox/sacdfs,dsd-toolbox/pysacd,dsd-toolbox/beets-pysacd,aclater/scarletbook-rs,dsd-toolbox/dsd2pcm-rs,dsd-toolbox/dsd-measure,dsd-toolbox/dsd-upsample-rs,dsd-toolbox/dsdup-gst,dsd-toolbox/ffmpeg-dsf -->2026-11-30<!-- /facts -->.
 
 | Project | Latest release | In progress |
 |---|---|---|
-| [sacdfs](#sacdfs) | <!-- facts:release repo=dsd-toolbox/sacdfs fmt="{version} ({date})" -->0.9.0 (2026-11-25)<!-- /facts --> | 0.9.1 (hardening) and the upconverted view |
+| [sacdfs](#sacdfs) | <!-- facts:release repo=dsd-toolbox/sacdfs fmt="{version} ({date})" -->0.10.0 (2026-11-30)<!-- /facts --> | 0.9.1 (hardening) and the upconverted view |
 | [pysacd](#pysacd) | <!-- facts:release repo=dsd-toolbox/pysacd fmt="{version} ({date})" -->0.6.0 (2026-11-25)<!-- /facts --> | upconversion (no version yet) |
 | [beets-pysacd](#beets-pysacd) | <!-- facts:release repo=dsd-toolbox/beets-pysacd fmt="{version} ({date})" -->0.2.3 (2026-11-25)<!-- /facts --> | nothing recorded |
-| [scarletbook-rs](#scarletbook-rs) | <!-- facts:release repo=aclater/scarletbook-rs fmt="{version} ({date})" -->1.3.0 (2026-11-25)<!-- /facts --> | nothing recorded |
+| [scarletbook-rs](#scarletbook-rs) | <!-- facts:release repo=aclater/scarletbook-rs fmt="{version} ({date})" -->1.3.2 (2026-11-26)<!-- /facts --> | nothing recorded |
 | [dsd2pcm-rs](#dsd2pcm-rs) | <!-- facts:release repo=dsd-toolbox/dsd2pcm-rs fmt="{version} ({date})" -->0.2.1 (2026-11-26)<!-- /facts --> | nothing recorded |
 | [dsd-measure](#dsd-measure) | <!-- facts:release repo=dsd-toolbox/dsd-measure fmt="{version} ({date})" -->0.1.3 (2026-11-25)<!-- /facts --> | 0.1.4 |
 | [dsd-upsample-rs](#dsd-upsample-rs) | <!-- facts:release repo=dsd-toolbox/dsd-upsample-rs fmt="{version} ({date})" empty="not yet released" -->0.1.1 (2026-11-27)<!-- /facts --> | nothing recorded |
