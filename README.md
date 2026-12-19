@@ -7,12 +7,12 @@
 > Contributing to sacd-spec or scarletbook-rs (the clean room)? Please work from sacd-spec only and don't read this repository: [how the clean room works](https://github.com/aclater/scarletbook-rs/blob/main/CLEANROOM.md).
 
 Open tools for reading Super Audio CD disc images and DSD audio: a specification written from
-scratch, a Rust library built from it, and the tools that use it. The toolbox is written in Rust. This
+scratch, a Rust library built from it, and the tools that use it. This
 repository is the map of how they fit together; it holds no code.
 
 ## Projects
 
-They are built for speed, and measured: on a 2011 dual-core 32-bit Atom D2700 NAS, sacdfs plays
+The toolbox is written in Rust. They are built for speed, and measured: on a 2011 dual-core 32-bit Atom D2700 NAS, sacdfs plays
 stereo discs, and multichannel DST was too slow there until the decoder got about 1.7 times
 faster (not yet measured again on that NAS); the conversion libraries publish their speed, in
 times real time, with the commands to reproduce it.
