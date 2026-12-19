@@ -81,6 +81,7 @@ Which project do you need?
 
 - [Documentation index](docs/README.md): every document in this repository
 - [API guide](docs/api-guide.md): use the libraries from your own code, with runnable examples
+- [Key bindings](docs/keybindings.md): shared keyboard shortcuts for dsdbox and dsdamp
 - [Clean room](docs/clean-room.md): how sacd-spec and scarletbook-rs are kept independent
 - [Decisions](DECISIONS.md): the major decisions and why they were made
 - [Releases](RELEASES.md): what each minor version line brought, per project
