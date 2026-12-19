@@ -10,6 +10,10 @@ Every document in the DSD Toolbox overview repository, grouped by what it is for
 
 - **[API guide](api-guide.md)**: use pysacd, scarletbook, dsd2pcm, dsd-upsample, dsd-measure and sacdfs from your own code, and chain them together
 
+## Reference
+
+- **[Key bindings](keybindings.md)**: the shared keyboard contract for dsdbox and dsdamp, and the keys each app keeps for itself
+
 ## Internals
 
 - **[CI/CD](ci-cd.md)**: how changes are reviewed, and how releases are built, signed and published
