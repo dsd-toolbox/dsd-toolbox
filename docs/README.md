@@ -6,6 +6,10 @@
 
 Every document in the DSD Toolbox overview repository, grouped by what it is for. Start with the [README](../README.md) for what the projects are and which one you need.
 
+## Use
+
+- **[API guide](api-guide.md)**: use pysacd, scarletbook, dsd2pcm, dsd-upsample, dsd-measure and sacdfs from your own code, and chain them together
+
 ## Internals
 
 - **[CI/CD](ci-cd.md)**: how changes are reviewed, and how releases are built, signed and published
