@@ -22,7 +22,6 @@ times real time, with the commands to reproduce it.
 | <img src="https://raw.githubusercontent.com/dsd-toolbox/sacdfs/main/docs/assets/icon-64.png" alt="" width="32"> | [sacdfs](https://github.com/dsd-toolbox/sacdfs) | Plays SACD images as DSF and WAV tracks in any player, without extracting them (Linux, NAS, Windows, macOS). Optional DSD128 and DSD256 view since 0.10.0 (Linux x86-64, stereo, DSF). | <!-- facts:release repo=dsd-toolbox/sacdfs fmt="[{version}]({url})" -->[0.11.0](https://github.com/dsd-toolbox/sacdfs/releases/tag/v0.11.0)<!-- /facts --> |
 |  | [dsdbox](https://github.com/dsd-toolbox/dsdbox) | The family's app: copy SACD discs (ISO or PS3), convert DSD, and tag with MusicBrainz, from a desktop window (Tauri), a terminal UI or the command line. In development | <!-- facts:release repo=dsd-toolbox/dsdbox fmt="[{version}]({url})" empty="not yet released" -->not yet released<!-- /facts --> |
 | <img src="https://raw.githubusercontent.com/dsd-toolbox/pysacd/master/docs/assets/icon-64.png" alt="" width="32"> | [pysacd](https://github.com/dsd-toolbox/pysacd) | Extracts and converts SACD images to DSF, DSDIFF, FLAC or WAV, from the command line or Python | <!-- facts:release repo=dsd-toolbox/pysacd fmt="[{version}]({url})" -->[0.6.0](https://github.com/dsd-toolbox/pysacd/releases/tag/v0.6.0)<!-- /facts --> |
-| <img src="https://raw.githubusercontent.com/dsd-toolbox/beets-pysacd/main/docs/assets/icon-64.png" alt="" width="32"> | [beets‑pysacd](https://github.com/dsd-toolbox/beets-pysacd) | Imports SACD images into a beets music library, with MusicBrainz matching (low priority) | <!-- facts:release repo=dsd-toolbox/beets-pysacd fmt="[{version}]({url})" -->[0.2.3](https://github.com/dsd-toolbox/beets-pysacd/releases/tag/v0.2.3)<!-- /facts --> |
 | <img src="https://raw.githubusercontent.com/dsd-toolbox/dsd-measure/main/docs/assets/icon-64.png" alt="" width="32"> | [dsd‑measure](https://github.com/dsd-toolbox/dsd-measure) | Measures DSD and PCM converters the way audiophile reviewers do, and writes one readable report | <!-- facts:release repo=dsd-toolbox/dsd-measure fmt="[{version}]({url})" -->[0.1.3](https://github.com/dsd-toolbox/dsd-measure/releases/tag/v0.1.3)<!-- /facts --> |
 | <img src="https://raw.githubusercontent.com/dsd-toolbox/dsd2pcm-rs/main/docs/assets/icon-64.png" alt="" width="32"> | [dsd2pcm‑rs](https://github.com/dsd-toolbox/dsd2pcm-rs) | Rust and C library and CLI: DSD to PCM, and DSF, DFF and WAV files | <!-- facts:release repo=dsd-toolbox/dsd2pcm-rs fmt="[{version}]({url})" -->[0.2.1](https://github.com/dsd-toolbox/dsd2pcm-rs/releases/tag/v0.2.1)<!-- /facts --> |
 | <img src="https://raw.githubusercontent.com/dsd-toolbox/dsd-upsample-rs/main/docs/assets/icon-64.png" alt="" width="32"> | [dsd‑upsample‑rs](https://github.com/dsd-toolbox/dsd-upsample-rs) | Converts DSF, DFF, WAV and FLAC files to DSD128 or DSD256, and PCM to DSD64, with output designed to be byte-identical across platforms and thread counts within a release (Linux x86_64 library and CLI; other systems follow) | <!-- facts:release repo=dsd-toolbox/dsd-upsample-rs fmt="[{version}]({url})" empty="not yet released" -->[0.2.0](https://github.com/dsd-toolbox/dsd-upsample-rs/releases/tag/v0.2.0)<!-- /facts --> |
@@ -30,11 +29,12 @@ times real time, with the commands to reproduce it.
 
 ### Parked or archived
 
-These projects are not being worked on. Their repositories stay public.
+These projects are not being worked on. Their repositories stay public and read-only (archived).
 
-- [dsdup-gst](https://github.com/dsd-toolbox/dsdup-gst): GStreamer plug-in for dsd-upsample (parked)
+- [beets-pysacd](https://github.com/dsd-toolbox/beets-pysacd): imports SACD images into a beets library (archived)
+- [dsdup-gst](https://github.com/dsd-toolbox/dsdup-gst): GStreamer plug-in for dsd-upsample (archived)
 - [ffmpeg-dsf](https://github.com/dsd-toolbox/ffmpeg-dsf): FFmpeg patches for DSD upconversion (dropped, archived)
-- Plug-ins for foobar2000 and the macOS install recipes (dsdup-recipes) (parked)
+- [dsdup-recipes](https://github.com/dsd-toolbox/dsdup-recipes): the foobar2000 plug-in and the macOS install recipes (archived)
 
 ### Clean room
 
@@ -56,9 +56,8 @@ Which project do you need?
   systems; Windows 10 and 11, x64, as a read-only drive letter with WinFsp; and macOS 11 or
   later, Apple Silicon and Intel. Any other system can play the discs over SMB or NFS from a
   NAS or Linux computer that runs sacdfs.
-- **Extract or convert images**, from the command line, Python or a beets library:
-  [pysacd](https://github.com/dsd-toolbox/pysacd#quick-start) and
-  [beets-pysacd](https://github.com/dsd-toolbox/beets-pysacd#quick-start). pysacd needs Python 3.10
+- **Extract or convert images**, from the command line or Python:
+  [pysacd](https://github.com/dsd-toolbox/pysacd#quick-start). It needs Python 3.10
   or later and has wheels for Linux (x86_64 and aarch64), macOS (Intel and Apple Silicon) and
   Windows x64.
 - **Measure a DSD-to-PCM converter's accuracy**, with readings like those published by
