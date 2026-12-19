@@ -33,7 +33,7 @@ times real time, with the commands to reproduce it.
 These projects are not being worked on. Their repositories stay public.
 
 - [dsdup-gst](https://github.com/dsd-toolbox/dsdup-gst): GStreamer plug-in for dsd-upsample (parked)
-- [ffmpeg-dsf](https://github.com/dsd-toolbox/ffmpeg-dsf): FFmpeg patches for DSD upconversion (dropped)
+- [ffmpeg-dsf](https://github.com/dsd-toolbox/ffmpeg-dsf): FFmpeg patches for DSD upconversion (dropped, archived)
 - Plug-ins for foobar2000 and the macOS install recipes (dsdup-recipes) (parked)
 
 ### Clean room
