@@ -143,7 +143,7 @@ kill $!
 
 ## scarletbook: the SACD format crate
 
-scarletbook is the clean-room Rust reader that pysacd, sacdfs and dsd2pcm build on: the TOC and its text, the audio areas and tracks, DST decoding, and DSF or DSDIFF files laid out from a disc. It also ships as a C library with a stable ABI. It was written from the [sacd-spec](https://github.com/aclater/sacd-spec) specification and its conformance corpus.
+scarletbook is the clean-room Rust reader that pysacd, sacdfs and dsd2pcm build on: the TOC and its text, the audio areas and tracks, DST decoding, and DSF or DSDIFF files laid out from a disc. It also ships as a C library with a stable ABI. It was written from the [sacd-spec](https://github.com/dsd-toolbox/sacd-spec) specification and its conformance corpus.
 
 <!-- docs-run: skip="needs a Cargo project; the example below runs the same line in one" -->
 ```sh
@@ -152,7 +152,7 @@ cargo add scarletbook@=1.3.4
 # /facts
 ```
 
-The reference is on [docs.rs](https://docs.rs/scarletbook); the guides are the [Rust guide](https://github.com/aclater/scarletbook-rs/blob/main/docs/rust.md), the [C ABI guide](https://github.com/aclater/scarletbook-rs/blob/main/docs/c-abi.md) and [using it from Python](https://github.com/aclater/scarletbook-rs/blob/main/docs/python.md).
+The reference is on [docs.rs](https://docs.rs/scarletbook); the guides are the [Rust guide](https://github.com/dsd-toolbox/scarletbook-rs/blob/main/docs/rust.md), the [C ABI guide](https://github.com/dsd-toolbox/scarletbook-rs/blob/main/docs/c-abi.md) and [using it from Python](https://github.com/dsd-toolbox/scarletbook-rs/blob/main/docs/python.md).
 
 ### Example: list a disc and write a track as DSF
 
@@ -198,7 +198,7 @@ cargo run -q --bin disc
 
 **Threads.** A `Disc` is `Send` when its reader is, and reads take `&mut self`, so read one image on several threads with one `Disc` per thread (`Disc::share`). `CancelToken` and `Progress` are made to be used while another thread reads. With the `parallel` feature, DST decoding uses rayon.
 
-**Stability.** From 1.0 the Rust API and the C ABI follow semantic versioning: no breaking change before 2.0.0, each release checked with `cargo semver-checks`. The C library keeps ABI version 2 and the library name `libscarletbook_ffi.so.2` throughout 1.x; compare `sb_abi_version()` with `SB_ABI_VERSION` at start-up. The minimum Rust version is 1.85 and rises only in a minor release ([stability](https://github.com/aclater/scarletbook-rs/blob/main/docs/stability.md)).
+**Stability.** From 1.0 the Rust API and the C ABI follow semantic versioning: no breaking change before 2.0.0, each release checked with `cargo semver-checks`. The C library keeps ABI version 2 and the library name `libscarletbook_ffi.so.2` throughout 1.x; compare `sb_abi_version()` with `SB_ABI_VERSION` at start-up. The minimum Rust version is 1.85 and rises only in a minor release ([stability](https://github.com/dsd-toolbox/scarletbook-rs/blob/main/docs/stability.md)).
 
 ## dsd2pcm: DSD to PCM
 

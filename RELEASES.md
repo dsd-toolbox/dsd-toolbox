@@ -7,14 +7,14 @@ scarletbook-rs, the usual semantic-versioning rules apply.
 
 This page summarises public release notes only. The sources are each project's `CHANGELOG.md`,
 its GitHub releases and its milestones; for any detail, they win. Newest first. The release column of the table is generated from the
-GitHub releases, so it shows the publish date; the sections below show the date in each project's changelog, which can differ by a day. The newest release is dated <!-- facts:latest-date repos=dsd-toolbox/sacdfs,dsd-toolbox/pysacd,dsd-toolbox/beets-pysacd,aclater/scarletbook-rs,dsd-toolbox/dsd2pcm-rs,dsd-toolbox/dsd-measure,dsd-toolbox/dsd-upsample-rs,dsd-toolbox/dsdup-gst,dsd-toolbox/ffmpeg-dsf -->2026-12-16<!-- /facts -->.
+GitHub releases, so it shows the publish date; the sections below show the date in each project's changelog, which can differ by a day. The newest release is dated <!-- facts:latest-date repos=dsd-toolbox/sacdfs,dsd-toolbox/pysacd,dsd-toolbox/beets-pysacd,dsd-toolbox/scarletbook-rs,dsd-toolbox/dsd2pcm-rs,dsd-toolbox/dsd-measure,dsd-toolbox/dsd-upsample-rs,dsd-toolbox/dsdup-gst,dsd-toolbox/ffmpeg-dsf -->2026-12-16<!-- /facts -->.
 
 | Project | Latest release | In progress |
 |---|---|---|
 | [sacdfs](#sacdfs) | <!-- facts:release repo=dsd-toolbox/sacdfs fmt="{version} ({date})" -->0.11.0 (2026-12-15)<!-- /facts --> | 0.9.1 (hardening) and the upconverted view |
 | [pysacd](#pysacd) | <!-- facts:release repo=dsd-toolbox/pysacd fmt="{version} ({date})" -->0.6.0 (2026-11-25)<!-- /facts --> | upconversion (no version yet) |
 | [beets-pysacd](#beets-pysacd) | <!-- facts:release repo=dsd-toolbox/beets-pysacd fmt="{version} ({date})" -->0.2.3 (2026-11-25)<!-- /facts --> | nothing recorded |
-| [scarletbook-rs](#scarletbook-rs) | <!-- facts:release repo=aclater/scarletbook-rs fmt="{version} ({date})" -->1.3.4 (2026-12-16)<!-- /facts --> | nothing recorded |
+| [scarletbook-rs](#scarletbook-rs) | <!-- facts:release repo=dsd-toolbox/scarletbook-rs fmt="{version} ({date})" -->1.3.4 (2026-12-16)<!-- /facts --> | nothing recorded |
 | [dsd2pcm-rs](#dsd2pcm-rs) | <!-- facts:release repo=dsd-toolbox/dsd2pcm-rs fmt="{version} ({date})" -->0.2.1 (2026-11-26)<!-- /facts --> | nothing recorded |
 | [dsd-measure](#dsd-measure) | <!-- facts:release repo=dsd-toolbox/dsd-measure fmt="{version} ({date})" -->0.1.3 (2026-11-25)<!-- /facts --> | 0.1.4 |
 | [dsd-upsample-rs](#dsd-upsample-rs) | <!-- facts:release repo=dsd-toolbox/dsd-upsample-rs fmt="{version} ({date})" empty="not yet released" -->0.2.0 (2026-12-16)<!-- /facts --> | nothing recorded |
@@ -594,7 +594,7 @@ Summarised from its public GitHub release notes and milestones only.
 
 The interface is frozen under semantic versioning: no breaking change without 2.0.0. The C ABI
 stays at version 2. `scarletbook-pcm` is outside the freeze and is being deprecated in favour of
-[dsd2pcm-rs](#dsd2pcm-rs) ([#398](https://github.com/aclater/scarletbook-rs/issues/398)).
+[dsd2pcm-rs](#dsd2pcm-rs) ([#398](https://github.com/dsd-toolbox/scarletbook-rs/issues/398)).
 
 - **1.3.0** (2026-11-25): reading past unreadable sectors is cheaper: an opt-in eager pass builds the
   seek index's state past the marks, so the first range past a mark takes 2 to 3 read calls instead of
@@ -606,30 +606,30 @@ stays at version 2. `scarletbook-pcm` is outside the freeze and is being depreca
   at 0.7.0 in favour of dsd2pcm-rs; nothing breaks.
 - **1.0.1** (2026-11-23): the same code as 1.0.0, released again so that the C interface crate
   `scarletbook-ffi` 1.x reaches crates.io; 1.0.0's publishing stopped partway, so
-  `scarletbook-ffi` has no 1.0.0 ([#402](https://github.com/aclater/scarletbook-rs/issues/402)).
+  `scarletbook-ffi` has no 1.0.0 ([#402](https://github.com/dsd-toolbox/scarletbook-rs/issues/402)).
 - **1.0.0** (2026-11-23): the 0.7 interface, frozen; no code change from 0.7.0, and timings within
   half a percent of it.
 
-Releases: [1.0.0](https://github.com/aclater/scarletbook-rs/releases/tag/v1.0.0) (2026-11-23),
-[1.0.1](https://github.com/aclater/scarletbook-rs/releases/tag/v1.0.1) (2026-11-23),
-[1.0.2](https://github.com/aclater/scarletbook-rs/releases/tag/v1.0.2) (2026-11-23),
-[1.1.0](https://github.com/aclater/scarletbook-rs/releases/tag/v1.1.0) (2026-11-24), [1.1.1](https://github.com/aclater/scarletbook-rs/releases/tag/v1.1.1) (2026-11-25), [1.2.0](https://github.com/aclater/scarletbook-rs/releases/tag/v1.2.0) (2026-11-25), [1.3.0](https://github.com/aclater/scarletbook-rs/releases/tag/v1.3.0) (2026-11-25).
+Releases: [1.0.0](https://github.com/dsd-toolbox/scarletbook-rs/releases/tag/v1.0.0) (2026-11-23),
+[1.0.1](https://github.com/dsd-toolbox/scarletbook-rs/releases/tag/v1.0.1) (2026-11-23),
+[1.0.2](https://github.com/dsd-toolbox/scarletbook-rs/releases/tag/v1.0.2) (2026-11-23),
+[1.1.0](https://github.com/dsd-toolbox/scarletbook-rs/releases/tag/v1.1.0) (2026-11-24), [1.1.1](https://github.com/dsd-toolbox/scarletbook-rs/releases/tag/v1.1.1) (2026-11-25), [1.2.0](https://github.com/dsd-toolbox/scarletbook-rs/releases/tag/v1.2.0) (2026-11-25), [1.3.0](https://github.com/dsd-toolbox/scarletbook-rs/releases/tag/v1.3.0) (2026-11-25).
 
 ### 0.7 line
 
 **0.7.0** (2026-11-23): removes the 36 items deprecated in 0.6.0 (a breaking change, with a
 migration page). Gapless DSF chain boundaries move by one 4096-byte block, following a
-specification amendment ([#359](https://github.com/aclater/scarletbook-rs/issues/359)). Decoded
+specification amendment ([#359](https://github.com/dsd-toolbox/scarletbook-rs/issues/359)). Decoded
 output and the C ABI are unchanged.
 
-Releases: [0.7.0](https://github.com/aclater/scarletbook-rs/releases/tag/v0.7.0) (2026-11-23).
+Releases: [0.7.0](https://github.com/dsd-toolbox/scarletbook-rs/releases/tag/v0.7.0) (2026-11-23).
 
 ### 0.6 line
 
 The interface release before 1.0, and a hardened release workflow.
 
 - **0.6.2** (2026-11-22): single-frame 5- and 6-channel DST decoding back to 0.5.x speed
-  ([#378](https://github.com/aclater/scarletbook-rs/issues/378)); DSD-to-PCM faster on 32-bit x86.
+  ([#378](https://github.com/dsd-toolbox/scarletbook-rs/issues/378)); DSD-to-PCM faster on 32-bit x86.
   Output identical; no API or ABI change.
 - **0.6.1** (2026-11-17): faster DST decoding on 32-bit x86, output identical; no API or ABI change.
 - **0.6.0** (2026-11-16): breaking interface changes before 1.0 (non-exhaustive types, renames,
@@ -637,9 +637,9 @@ The interface release before 1.0, and a hardened release workflow.
   verdicts and ID3 tag size. The first release from the hardened release workflow: a tag must be
   on `main` and have passed its required checks, and the jobs that sign and publish build nothing.
 
-Releases: [0.6.0](https://github.com/aclater/scarletbook-rs/releases/tag/v0.6.0) (2026-11-16),
-[0.6.1](https://github.com/aclater/scarletbook-rs/releases/tag/v0.6.1) (2026-11-17),
-[0.6.2](https://github.com/aclater/scarletbook-rs/releases/tag/v0.6.2) (2026-11-22).
+Releases: [0.6.0](https://github.com/dsd-toolbox/scarletbook-rs/releases/tag/v0.6.0) (2026-11-16),
+[0.6.1](https://github.com/dsd-toolbox/scarletbook-rs/releases/tag/v0.6.1) (2026-11-17),
+[0.6.2](https://github.com/dsd-toolbox/scarletbook-rs/releases/tag/v0.6.2) (2026-11-22).
 
 ### 0.5 line
 
@@ -661,16 +661,16 @@ Output API, cancellation, seek hints and faster decoding.
 - 0.5.6: plain-DSD output up to 3.7x faster and DSD-to-PCM about 20 % less CPU; stereo DST on
   one thread 2.9 % slower on the Zen 2 machine measured.
 
-Releases: [0.5.0](https://github.com/aclater/scarletbook-rs/releases/tag/v0.5.0) (2026-10-31),
-[0.5.1](https://github.com/aclater/scarletbook-rs/releases/tag/v0.5.1) (2026-10-31),
-[0.5.2](https://github.com/aclater/scarletbook-rs/releases/tag/v0.5.2) (2026-11-01),
-[0.5.3](https://github.com/aclater/scarletbook-rs/releases/tag/v0.5.3) (2026-11-01),
-[0.5.4](https://github.com/aclater/scarletbook-rs/releases/tag/v0.5.4) (2026-11-01),
-[0.5.5](https://github.com/aclater/scarletbook-rs/releases/tag/v0.5.5) (2026-11-01),
-[0.5.6](https://github.com/aclater/scarletbook-rs/releases/tag/v0.5.6) (2026-11-02),
-[0.5.7](https://github.com/aclater/scarletbook-rs/releases/tag/v0.5.7) (2026-11-02),
-[0.5.8](https://github.com/aclater/scarletbook-rs/releases/tag/v0.5.8) (2026-11-05),
-[0.5.9](https://github.com/aclater/scarletbook-rs/releases/tag/v0.5.9) (2026-11-06).
+Releases: [0.5.0](https://github.com/dsd-toolbox/scarletbook-rs/releases/tag/v0.5.0) (2026-10-31),
+[0.5.1](https://github.com/dsd-toolbox/scarletbook-rs/releases/tag/v0.5.1) (2026-10-31),
+[0.5.2](https://github.com/dsd-toolbox/scarletbook-rs/releases/tag/v0.5.2) (2026-11-01),
+[0.5.3](https://github.com/dsd-toolbox/scarletbook-rs/releases/tag/v0.5.3) (2026-11-01),
+[0.5.4](https://github.com/dsd-toolbox/scarletbook-rs/releases/tag/v0.5.4) (2026-11-01),
+[0.5.5](https://github.com/dsd-toolbox/scarletbook-rs/releases/tag/v0.5.5) (2026-11-01),
+[0.5.6](https://github.com/dsd-toolbox/scarletbook-rs/releases/tag/v0.5.6) (2026-11-02),
+[0.5.7](https://github.com/dsd-toolbox/scarletbook-rs/releases/tag/v0.5.7) (2026-11-02),
+[0.5.8](https://github.com/dsd-toolbox/scarletbook-rs/releases/tag/v0.5.8) (2026-11-05),
+[0.5.9](https://github.com/dsd-toolbox/scarletbook-rs/releases/tag/v0.5.9) (2026-11-06).
 
 ### 0.4 line
 
@@ -680,8 +680,8 @@ Speaker layouts, parallel decoding in C and provisional reading.
 - Parallel decoding through the C interface (caller-owned thread pools).
 - 0.4.1: provisional reading in the C interface and cold-seek measurements.
 
-Releases: [0.4.0](https://github.com/aclater/scarletbook-rs/releases/tag/v0.4.0) (2026-10-31),
-[0.4.1](https://github.com/aclater/scarletbook-rs/releases/tag/v0.4.1) (2026-10-31).
+Releases: [0.4.0](https://github.com/dsd-toolbox/scarletbook-rs/releases/tag/v0.4.0) (2026-10-31),
+[0.4.1](https://github.com/dsd-toolbox/scarletbook-rs/releases/tag/v0.4.1) (2026-10-31).
 
 ### 0.3 line
 
@@ -692,15 +692,15 @@ Frame ranges, C library archives and faster DST.
   and a documented ABI compatibility policy.
 - DST decoding of several frames in lockstep on one thread; an optional per-disc diagnostic log.
 
-Releases: [0.3.0](https://github.com/aclater/scarletbook-rs/releases/tag/v0.3.0) (2026-10-31).
+Releases: [0.3.0](https://github.com/dsd-toolbox/scarletbook-rs/releases/tag/v0.3.0) (2026-10-31).
 
 ### 0.1 and 0.2 lines
 
 Benchmark program `bench` for the sacd-spec benchmarks, with checksums; 0.2.0 adds signed build
 provenance.
 
-Releases: [0.1.0](https://github.com/aclater/scarletbook-rs/releases/tag/v0.1.0) (2026-10-30),
-[0.2.0](https://github.com/aclater/scarletbook-rs/releases/tag/v0.2.0) (2026-10-30).
+Releases: [0.1.0](https://github.com/dsd-toolbox/scarletbook-rs/releases/tag/v0.1.0) (2026-10-30),
+[0.2.0](https://github.com/dsd-toolbox/scarletbook-rs/releases/tag/v0.2.0) (2026-10-30).
 
 ## dsd2pcm-rs
 

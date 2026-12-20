@@ -15,9 +15,9 @@ Please don't open a public issue, pull request or discussion for a vulnerability
 | sacdfs | [new advisory](https://github.com/dsd-toolbox/sacdfs/security/advisories/new) | [SECURITY.md](https://github.com/dsd-toolbox/sacdfs/blob/main/SECURITY.md) |
 | pysacd | [new advisory](https://github.com/dsd-toolbox/pysacd/security/advisories/new) | [SECURITY.md](https://github.com/dsd-toolbox/pysacd/blob/master/SECURITY.md), [threat model](https://github.com/dsd-toolbox/pysacd/blob/master/docs/security.md) |
 | beets-pysacd | archived 19 Dec 2026, no longer supported |  |
-| scarletbook-rs | [new advisory](https://github.com/aclater/scarletbook-rs/security/advisories/new) | [SECURITY.md](https://github.com/aclater/scarletbook-rs/blob/main/SECURITY.md) |
+| scarletbook-rs | [new advisory](https://github.com/dsd-toolbox/scarletbook-rs/security/advisories/new) | [SECURITY.md](https://github.com/dsd-toolbox/scarletbook-rs/blob/main/SECURITY.md) |
 | dsd2pcm-rs | [new advisory in this repository](https://github.com/dsd-toolbox/dsd-toolbox/security/advisories/new) | this page |
-| sacd-spec | [new advisory](https://github.com/aclater/sacd-spec/security/advisories/new) | [SECURITY.md](https://github.com/aclater/sacd-spec/blob/main/SECURITY.md) |
+| sacd-spec | [new advisory](https://github.com/dsd-toolbox/sacd-spec/security/advisories/new) | [SECURITY.md](https://github.com/dsd-toolbox/sacd-spec/blob/main/SECURITY.md) |
 
 If you don't know which project it is in, report it to the tool you were running; it will be
 moved if it belongs elsewhere. Private reporting is also on for

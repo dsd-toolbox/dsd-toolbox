@@ -6,8 +6,8 @@ scarletbook-rs, the library that reads SACD images and decodes DST, is permissiv
 (MIT OR Apache-2.0), so it must not be derived from GPL implementations of the SACD format. It is
 written by contributors who have read **only** sacd-spec, and the specification is written
 without looking at implementations' code. Every specification change records its sources in
-[PROVENANCE.md](https://github.com/aclater/sacd-spec/blob/main/PROVENANCE.md), and scarletbook-rs
-records its research in [CLEANROOM.md](https://github.com/aclater/scarletbook-rs/blob/main/CLEANROOM.md).
+[PROVENANCE.md](https://github.com/dsd-toolbox/sacd-spec/blob/main/PROVENANCE.md), and scarletbook-rs
+records its research in [CLEANROOM.md](https://github.com/dsd-toolbox/scarletbook-rs/blob/main/CLEANROOM.md).
 
 ## What is inside the wall
 
@@ -34,7 +34,10 @@ when DSD-to-PCM conversion moved out of scarletbook-rs into dsd2pcm-rs
 
 ## For clean-room contributors
 
-sacd-spec and scarletbook-rs are DSD Toolbox projects inside the wall; contributors to them read only sacd-spec.
+sacd-spec and scarletbook-rs are DSD Toolbox projects inside the wall; they live in the
+dsd-toolbox organisation, isolated by access (separate team, no shared automation). They remain a
+clean room under a permissive licence, never derived from GPL code; contributors to them read only
+sacd-spec.
 This repository is outside the clean room. Clean-room contributors must not read it or
 follow its links; the clean side gets requirements only through scarletbook-rs issues. An
 owner-directed read on 2026-11-01 is recorded in scarletbook-rs#155.

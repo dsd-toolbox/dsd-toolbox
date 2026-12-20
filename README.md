@@ -4,7 +4,7 @@
 
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/dsd-toolbox/dsd-toolbox/badge)](https://scorecard.dev/viewer/?uri=github.com/dsd-toolbox/dsd-toolbox)
 
-> Contributing to sacd-spec or scarletbook-rs (the clean room)? Please work from sacd-spec only and don't read this repository: [how the clean room works](https://github.com/aclater/scarletbook-rs/blob/main/CLEANROOM.md).
+> Contributing to sacd-spec or scarletbook-rs (the clean room)? Please work from sacd-spec only and don't read this repository: [how the clean room works](https://github.com/dsd-toolbox/scarletbook-rs/blob/main/CLEANROOM.md).
 
 Open tools for reading Super Audio CD disc images and DSD audio: a specification written from
 scratch, a Rust library built from it, and the tools that use it. This
@@ -38,12 +38,12 @@ These projects are not being worked on. Their repositories stay public and read-
 
 ### Clean room
 
-sacd-spec and scarletbook-rs are DSD Toolbox projects inside the clean-room wall; their contributors read only sacd-spec. They live under the aclater account by design: the wall keeps them apart from the other repositories.
+sacd-spec and scarletbook-rs are DSD Toolbox projects inside the clean-room wall; their contributors read only sacd-spec. They live in the dsd-toolbox organisation, isolated by access (separate team, no shared automation), and remain a clean room under a permissive licence, never derived from GPL code.
 
 |  | Project | What | Latest |
 |---|---|---|---|
-| <img src="https://raw.githubusercontent.com/dsd-toolbox/dsd-toolbox/main/docs/assets/projects/scarletbook-rs-64.png" alt="" width="32"> | [scarletbook‑rs](https://github.com/aclater/scarletbook-rs) | Rust and C library that reads SACD images and decodes DST | <!-- facts:release repo=aclater/scarletbook-rs fmt="[{version}]({url})" -->[1.3.4](https://github.com/aclater/scarletbook-rs/releases/tag/v1.3.4)<!-- /facts --> |
-| <img src="https://raw.githubusercontent.com/dsd-toolbox/dsd-toolbox/main/docs/assets/projects/sacd-spec-64.png" alt="" width="32"> | [sacd‑spec](https://github.com/aclater/sacd-spec) | Specification of the SACD disc format, with a test corpus | <!-- facts:release repo=aclater/sacd-spec fmt="[{version}]({url})" empty="none: cite the commit" -->none: cite the commit<!-- /facts --> |
+| <img src="https://raw.githubusercontent.com/dsd-toolbox/dsd-toolbox/main/docs/assets/projects/scarletbook-rs-64.png" alt="" width="32"> | [scarletbook‑rs](https://github.com/dsd-toolbox/scarletbook-rs) | Rust and C library that reads SACD images and decodes DST | <!-- facts:release repo=dsd-toolbox/scarletbook-rs fmt="[{version}]({url})" -->[1.3.4](https://github.com/dsd-toolbox/scarletbook-rs/releases/tag/v1.3.4)<!-- /facts --> |
+| <img src="https://raw.githubusercontent.com/dsd-toolbox/dsd-toolbox/main/docs/assets/projects/sacd-spec-64.png" alt="" width="32"> | [sacd‑spec](https://github.com/dsd-toolbox/sacd-spec) | Specification of the SACD disc format, with a test corpus | <!-- facts:release repo=dsd-toolbox/sacd-spec fmt="[{version}]({url})" empty="none: cite the commit" -->none: cite the commit<!-- /facts --> |
 
 ## Quick start
 
@@ -71,9 +71,9 @@ Which project do you need?
   Windows and macOS follow in a later release.
 - **Play DSD**, natively or converted live: [dsdAmp](https://github.com/dsd-toolbox/dsdAmp). It is in
   development and has no release yet.
-- **Build your own software**: the Rust library [scarletbook-rs](https://github.com/aclater/scarletbook-rs)
+- **Build your own software**: the Rust library [scarletbook-rs](https://github.com/dsd-toolbox/scarletbook-rs)
   for SACD images, [dsd2pcm-rs](https://github.com/dsd-toolbox/dsd2pcm-rs#quick-start) for DSD to PCM
-  and DSF/DFF/WAV files, or [sacd-spec](https://github.com/aclater/sacd-spec#quick-start) to
+  and DSF/DFF/WAV files, or [sacd-spec](https://github.com/dsd-toolbox/sacd-spec#quick-start) to
   write or test a reader of your own.
 
 ## Documentation
