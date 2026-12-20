@@ -35,6 +35,8 @@ Every document in the DSD Toolbox overview repository, grouped by what it is for
 
 ## See also
 
+- [dsdbox](https://github.com/dsd-toolbox/dsdbox): copy SACD discs, convert DSD, upsample, and analyse DSD files (no release yet)
+- [dsdamp](https://github.com/dsd-toolbox/dsdAmp): DSD and PCM music player with native DSD and network outputs ([0.1.0-beta.1](https://github.com/dsd-toolbox/dsdAmp/releases/tag/v0.1.0-beta.1))
 - [sacdfs](https://github.com/dsd-toolbox/sacdfs): play SACD images as DSF and WAV tracks
-- [pysacd](https://github.com/dsd-toolbox/pysacd): extract and convert SACD images
-- [dsd-measure](https://github.com/dsd-toolbox/dsd-measure): measure DSD and PCM converters
+- [pysacd](https://github.com/dsd-toolbox/pysacd): extract and convert SACD images (still active; dsdbox takes over its role over time)
+- [dsd-measure](https://github.com/dsd-toolbox/dsd-measure): full measurement toolkit for DSD and PCM converters
