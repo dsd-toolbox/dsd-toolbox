@@ -27,7 +27,7 @@ Everything here is checked against the **released** packages, not against any de
 
 The licences are those of the published packages. The Rust libraries are permissive. pysacd and sacdfs are GPL: if you link pysacd into your own program or build on sacdfs, read what that licence asks of your program.
 
-Releases that this page was checked against: pysacd <!-- facts:release source=pypi name=pysacd fmt="{version}" -->0.6.0<!-- /facts -->, scarletbook <!-- facts:release source=crates name=scarletbook fmt="{version}" -->1.3.4<!-- /facts -->, dsd2pcm <!-- facts:release source=crates name=dsd2pcm fmt="{version}" -->0.2.1<!-- /facts -->, dsd-upsample <!-- facts:release source=crates name=dsd-upsample fmt="{version}" -->0.2.0<!-- /facts -->, dsd-measure <!-- facts:release repo=dsd-toolbox/dsd-measure fmt="{version}" -->0.1.3<!-- /facts --> and sacdfs <!-- facts:release repo=dsd-toolbox/sacdfs fmt="{version}" -->0.11.0<!-- /facts -->.
+Releases that this page was checked against: pysacd <!-- facts:release source=pypi name=pysacd fmt="{version}" -->0.6.0<!-- /facts -->, scarletbook <!-- facts:release source=crates name=scarletbook fmt="{version}" -->1.4.0<!-- /facts -->, dsd2pcm <!-- facts:release source=crates name=dsd2pcm fmt="{version}" -->0.2.1<!-- /facts -->, dsd-upsample <!-- facts:release source=crates name=dsd-upsample fmt="{version}" -->0.2.0<!-- /facts -->, dsd-measure <!-- facts:release repo=dsd-toolbox/dsd-measure fmt="{version}" -->0.1.4<!-- /facts --> and sacdfs <!-- facts:release repo=dsd-toolbox/sacdfs fmt="{version}" -->0.11.1<!-- /facts -->.
 
 ### Set up to follow along
 
@@ -148,7 +148,7 @@ scarletbook is the clean-room Rust reader that pysacd, sacdfs and dsd2pcm build 
 <!-- docs-run: skip="needs a Cargo project; the example below runs the same line in one" -->
 ```sh
 # facts:release source=crates name=scarletbook fmt="cargo add scarletbook@={version}"
-cargo add scarletbook@=1.3.4
+cargo add scarletbook@=1.4.0
 # /facts
 ```
 
@@ -161,7 +161,7 @@ The reference is on [docs.rs](https://docs.rs/scarletbook); the guides are the [
 cargo new -q guide
 cd guide
 # facts:release source=crates name=scarletbook fmt="cargo add -q scarletbook@={version}"
-cargo add -q scarletbook@=1.3.4
+cargo add -q scarletbook@=1.4.0
 # /facts
 mkdir -p src/bin
 cat > src/bin/disc.rs <<'EOF'
@@ -377,7 +377,7 @@ dsd-measure measures a DSD to PCM decoder (class A) or a PCM to DSD modulator (c
 <!-- docs-run: skip="the example below runs the same line" -->
 ```sh
 # facts:install kind=pipx-git repo=dsd-toolbox/dsd-measure
-pipx install git+https://github.com/dsd-toolbox/dsd-measure@v0.1.3
+pipx install git+https://github.com/dsd-toolbox/dsd-measure@v0.1.4
 # /facts
 ```
 
@@ -391,7 +391,7 @@ A device is any command that takes `{input}` and writes `{output}`. This suite m
 ```sh
 cargo install --quiet --locked dsd2pcm-cli --root ~/.local
 # facts:install kind=pipx-git repo=dsd-toolbox/dsd-measure
-pipx install git+https://github.com/dsd-toolbox/dsd-measure@v0.1.3
+pipx install git+https://github.com/dsd-toolbox/dsd-measure@v0.1.4
 # /facts
 cat > suite.toml <<'EOF'
 [suite]
@@ -441,7 +441,7 @@ Install it from a release archive, a Linux package (`.rpm` or `.deb`), a contain
 <!-- docs-run: expect="^sacdfs " -->
 ```sh
 # facts:release repo=dsd-toolbox/sacdfs fmt="curl -fsSLO https://github.com/dsd-toolbox/sacdfs/releases/download/{tag}/sacdfs-{version}-x86_64-linux.tar.gz"
-curl -fsSLO https://github.com/dsd-toolbox/sacdfs/releases/download/v0.11.0/sacdfs-0.11.0-x86_64-linux.tar.gz
+curl -fsSLO https://github.com/dsd-toolbox/sacdfs/releases/download/v0.11.1/sacdfs-0.11.1-x86_64-linux.tar.gz
 # /facts
 tar xzf sacdfs-*-x86_64-linux.tar.gz
 ./sacdfs-*-x86_64-linux/sacdfs --version
