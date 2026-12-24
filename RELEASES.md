@@ -16,7 +16,7 @@ GitHub releases, so it shows the publish date; the sections below show the date 
 | [beets-pysacd](#beets-pysacd) | <!-- facts:release repo=dsd-toolbox/beets-pysacd fmt="{version} ({date})" -->0.2.3 (2026-11-25)<!-- /facts --> | nothing recorded |
 | [scarletbook-rs](#scarletbook-rs) | <!-- facts:release repo=aclater/scarletbook-rs fmt="{version} ({date})" -->1.3.4 (2026-12-16)<!-- /facts --> | nothing recorded |
 | [dsd2pcm-rs](#dsd2pcm-rs) | <!-- facts:release repo=dsd-toolbox/dsd2pcm-rs fmt="{version} ({date})" -->0.2.1 (2026-11-26)<!-- /facts --> | nothing recorded |
-| [audioproof](#audioproof) (was dsd-measure) | <!-- facts:release repo=dsd-toolbox/audioproof fmt="{version} ({date})" -->0.2.0 (2026-12-24)<!-- /facts --> | repeatability intervals, a matrix with other modulators and decoders |
+| [audioproof](#audioproof) (was dsd-measure) | <!-- facts:release repo=dsd-toolbox/audioproof fmt="{version} ({date})" -->0.2.1 (2026-12-24)<!-- /facts --> | rate converters, PCM stages, a check for identical audio |
 | [dsd-upsample-rs](#dsd-upsample-rs) | <!-- facts:release repo=dsd-toolbox/dsd-upsample-rs fmt="{version} ({date})" empty="not yet released" -->0.2.0 (2026-12-16)<!-- /facts --> | nothing recorded |
 | [dsdup-gst](#dsdup-gst) | <!-- facts:release repo=dsd-toolbox/dsdup-gst fmt="{version} ({date})" empty="not yet released" -->0.1.0 (2026-11-25)<!-- /facts --> | nothing recorded |
 | [ffmpeg-dsf](#ffmpeg-dsf) | <!-- facts:release repo=dsd-toolbox/ffmpeg-dsf fmt="{version} ({date})" empty="not yet released" -->0.1.0 (2026-11-25)<!-- /facts --> | nothing recorded |
@@ -797,10 +797,12 @@ Checks the audio quality of DSD and PCM converters, made for continuous integrat
 
 The first Rust version, and the first one called audioproof: one program without Python, and a library.
 
-- **0.2.0 (2026-12-24):** measures DSD to PCM, PCM to DSD and DSD to DSD converters; `null` compares decoders on the same file,
-  `modcheck` judges modulators at DSD512 and DSD1024, `gate` compares two results, `audio-verify` checks a FLAC decoder.
-  Nothing measured is never a pass. Programs for Linux (x86-64 and ARM) and Windows, with checksums.
+- **0.2.1 (2026-12-24):** the first published release. It measures DSD to PCM, PCM to DSD and DSD to DSD converters, and refers every
+  figure to the level of the input. `null` compares decoders on the same file, `modcheck` judges modulators at DSD512 and DSD1024,
+  `gate` and `compare` say whether a new result is worse, `matrix` measures with other modulators and decoders, `audio-verify` checks a
+  FLAC decoder. Nothing measured is never a pass. Programs for Linux (x86-64 and ARM) and Windows, with checksums.
   The report pages of the Python version are not there yet.
+- **0.2.0:** a tag only, never published.
 
 ### 0.1 line
 

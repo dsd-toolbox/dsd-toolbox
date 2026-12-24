@@ -27,7 +27,7 @@ Everything here is checked against the **released** packages, not against any de
 
 The licences are those of the published packages. The Rust libraries are permissive. pysacd and sacdfs are GPL: if you link pysacd into your own program or build on sacdfs, read what that licence asks of your program.
 
-Releases that this page was checked against: pysacd <!-- facts:release source=pypi name=pysacd fmt="{version}" -->0.6.0<!-- /facts -->, scarletbook <!-- facts:release source=crates name=scarletbook fmt="{version}" -->1.3.4<!-- /facts -->, dsd2pcm <!-- facts:release source=crates name=dsd2pcm fmt="{version}" -->0.2.1<!-- /facts -->, dsd-upsample <!-- facts:release source=crates name=dsd-upsample fmt="{version}" -->0.2.0<!-- /facts -->, audioproof <!-- facts:release repo=dsd-toolbox/audioproof fmt="{version}" -->0.2.0<!-- /facts --> and sacdfs <!-- facts:release repo=dsd-toolbox/sacdfs fmt="{version}" -->0.11.0<!-- /facts -->.
+Releases that this page was checked against: pysacd <!-- facts:release source=pypi name=pysacd fmt="{version}" -->0.6.0<!-- /facts -->, scarletbook <!-- facts:release source=crates name=scarletbook fmt="{version}" -->1.3.4<!-- /facts -->, dsd2pcm <!-- facts:release source=crates name=dsd2pcm fmt="{version}" -->0.2.1<!-- /facts -->, dsd-upsample <!-- facts:release source=crates name=dsd-upsample fmt="{version}" -->0.2.0<!-- /facts -->, audioproof <!-- facts:release repo=dsd-toolbox/audioproof fmt="{version}" -->0.2.1<!-- /facts --> and sacdfs <!-- facts:release repo=dsd-toolbox/sacdfs fmt="{version}" -->0.11.0<!-- /facts -->.
 
 ### Set up to follow along
 
@@ -377,7 +377,7 @@ audioproof measures a DSD to PCM decoder (class A), a PCM to DSD modulator (clas
 <!-- docs-run: skip="the example below runs the same lines" -->
 ```sh
 # facts:install kind=download repo=dsd-toolbox/audioproof asset=x86_64-unknown-linux-gnu
-curl -LO https://github.com/dsd-toolbox/audioproof/releases/download/v0.2.0/audioproof-0.2.0-x86_64-unknown-linux-gnu.tar.gz
+curl -LO https://github.com/dsd-toolbox/audioproof/releases/download/v0.2.1/audioproof-0.2.0-x86_64-unknown-linux-gnu.tar.gz
 # /facts
 tar xzf audioproof-*-x86_64-unknown-linux-gnu.tar.gz
 install -Dm755 audioproof-*-x86_64-unknown-linux-gnu/audioproof ~/.local/bin/audioproof
@@ -393,7 +393,7 @@ A device is any command that takes `{input}` and writes `{output}`. This suite m
 ```sh
 cargo install --quiet --locked dsd2pcm-cli --root ~/.local
 # facts:install kind=download repo=dsd-toolbox/audioproof asset=x86_64-unknown-linux-gnu
-curl -LO https://github.com/dsd-toolbox/audioproof/releases/download/v0.2.0/audioproof-0.2.0-x86_64-unknown-linux-gnu.tar.gz
+curl -LO https://github.com/dsd-toolbox/audioproof/releases/download/v0.2.1/audioproof-0.2.0-x86_64-unknown-linux-gnu.tar.gz
 # /facts
 tar xzf audioproof-*-x86_64-unknown-linux-gnu.tar.gz
 install -Dm755 audioproof-*-x86_64-unknown-linux-gnu/audioproof ~/.local/bin/audioproof
@@ -415,7 +415,7 @@ What you get, in `report/dsd2pcm/`: `results.json` with every figure, and `plots
 
 **Reading `results.json`.** Its top-level keys are `run` (the conditions: profile, rates, tests), `metrics`, `not_run` (tests without a figure, with the reason), `not_applicable`, `errors` (tests that failed) and `notes`. `metrics` starts with `analysis_version`, `device_class` and `dsd_rate`, then holds one object per test, for example `tone_0dbsacd.sinad_db` and `dynamic_range.dr_a_db`:
 
-<!-- docs-run: expect="^analysis version 3" -->
+<!-- docs-run: expect="^analysis version 4" -->
 ```sh
 python3 - <<'EOF'
 import json
@@ -516,7 +516,7 @@ cargo run -q --bin pipeline
 ls -l pipeline256.dsf
 ```
 
-Step 4 measures dsd-upsample as a class B device, a PCM to DSD modulator at DSD256. The `{input}` file is a WAV that audioproof makes and `{output}` the DSF the tool writes. dsd-upsample leaves headroom and writes PCM 12.02 dB lower; `gain_db` adds that again before anything is read:
+Step 4 measures dsd-upsample as a class B device, a PCM to DSD modulator at DSD256. The `{input}` file is a WAV that audioproof makes and `{output}` the DSF the tool writes. dsd-upsample leaves headroom and writes PCM 12.02 dB lower. Every figure refers to the level of the input, so that changes none; `gain_db` declares it, and `gain_error_db` in the result shows what is left:
 
 <!-- docs-run: timeout=1500 expect="^dsd-upsample: measured" -->
 ```sh

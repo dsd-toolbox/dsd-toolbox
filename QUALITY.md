@@ -57,7 +57,7 @@ measurement floor with every result, so a good device is not hidden by the tool.
    <!-- docs-run: expect="^wrote report/results.json" expect="audioproof {version}" -->
    ```sh
    # facts:install kind=download repo=dsd-toolbox/audioproof asset=x86_64-unknown-linux-gnu
-   curl -LO https://github.com/dsd-toolbox/audioproof/releases/download/v0.2.0/audioproof-0.2.0-x86_64-unknown-linux-gnu.tar.gz
+   curl -LO https://github.com/dsd-toolbox/audioproof/releases/download/v0.2.1/audioproof-0.2.0-x86_64-unknown-linux-gnu.tar.gz
    # /facts
    tar xzf audioproof-*-x86_64-unknown-linux-gnu.tar.gz
    install -Dm755 audioproof-*-x86_64-unknown-linux-gnu/audioproof ~/.local/bin/audioproof
