@@ -25,10 +25,9 @@ digital audio into sound.
 | Play the discs on a player that cannot play DSD | sacdfs also shows every track as a WAV file. Play those |
 | Get DSD128, DSD256 or DSD512 while you play | Start sacdfs with `--upsample dsd256` ([how](https://github.com/dsd-toolbox/sacdfs/blob/main/docs/user-guide.md#dsd128-dsd256-and-dsd512---upsample)). Check that your DAC supports the rate |
 | Keep single tracks as files | Copy them out of the folder that sacdfs shows |
-| Turn DSF files into WAV or FLAC files | [dsd2pcm](https://github.com/dsd-toolbox/dsd2pcm-rs#quick-start), one command for each file |
+| Turn DSF files into WAV files | [dsd2pcm](https://github.com/dsd-toolbox/dsd2pcm-rs#quick-start), one command for each file |
 | Turn DSF, WAV or FLAC files into DSD128 up to DSD1024 files | [dsd-upsample](https://github.com/dsd-toolbox/dsd-upsample-rs#quick-start), one command for a file or a folder |
 
-<!-- TODO-RELEASE: "WAV or FLAC" holds from dsd2pcm 0.3.3 on; the 0.3.1 downloads write WAV only. -->
 
 You do not need to install the other tools to use sacdfs. The tools under "For developers"
 below are not for listening.
@@ -40,7 +39,7 @@ For listeners:
 | Project | What it does | Latest |
 |---|---|---|
 | [sacdfs](https://github.com/dsd-toolbox/sacdfs) | Shows SACD images as folders of DSF and WAV tracks that any player reads. Nothing is extracted. Runs on a NAS, Linux, Windows and macOS | <!-- facts:release repo=dsd-toolbox/sacdfs fmt="[{version}]({url})" -->[0.12.0](https://github.com/dsd-toolbox/sacdfs/releases/tag/v0.12.0)<!-- /facts --> |
-| [dsd2pcm-rs](https://github.com/dsd-toolbox/dsd2pcm-rs) | Converts DSD files (DSF, DFF) to PCM. A command line tool, a Rust library and a C library | <!-- facts:release repo=dsd-toolbox/dsd2pcm-rs fmt="[{version}]({url})" -->[0.3.1](https://github.com/dsd-toolbox/dsd2pcm-rs/releases/tag/v0.3.1)<!-- /facts --> |
+| [dsd2pcm-rs](https://github.com/dsd-toolbox/dsd2pcm-rs) | Converts DSD files (DSF, DFF) to PCM. A command line tool, a Rust library and a C library | <!-- facts:release repo=dsd-toolbox/dsd2pcm-rs fmt="[{version}]({url})" -->[0.3.2](https://github.com/dsd-toolbox/dsd2pcm-rs/releases/tag/v0.3.2)<!-- /facts --> |
 | [dsd-upsample-rs](https://github.com/dsd-toolbox/dsd-upsample-rs) | Converts DSD and PCM files to DSD128, DSD256, DSD512 or DSD1024. A command line tool, a Rust library and a C library | <!-- facts:release repo=dsd-toolbox/dsd-upsample-rs fmt="[{version}]({url})" empty="not yet released" -->[0.3.0](https://github.com/dsd-toolbox/dsd-upsample-rs/releases/tag/v0.3.0)<!-- /facts --> |
 | [dsdbox](https://github.com/dsd-toolbox/dsdbox) | In development, no release yet. It will copy SACD discs, convert DSD and tag the files | <!-- facts:release repo=dsd-toolbox/dsdbox fmt="[{version}]({url})" empty="not yet released" -->not yet released<!-- /facts --> |
 

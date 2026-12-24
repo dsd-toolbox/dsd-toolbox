@@ -22,12 +22,11 @@ wins over this page.
 | Project | Quality page | Security policy |
 |---|---|---|
 | sacdfs | [quality](https://github.com/dsd-toolbox/sacdfs/blob/main/docs/quality/README.md) | [SECURITY.md](https://github.com/dsd-toolbox/sacdfs/blob/main/SECURITY.md) |
-| dsd2pcm-rs | [quality](https://github.com/dsd-toolbox/dsd2pcm-rs/blob/main/docs/quality.md) | [SECURITY.md](https://github.com/dsd-toolbox/dsd2pcm-rs/blob/main/SECURITY.md) |
-| dsd-upsample-rs | [quality](https://github.com/dsd-toolbox/dsd-upsample-rs/blob/main/docs/quality.md) | [SECURITY.md](https://github.com/dsd-toolbox/dsd-upsample-rs/blob/main/SECURITY.md) |
+| dsd2pcm-rs | [quality](https://github.com/dsd-toolbox/dsd2pcm-rs/blob/main/docs/quality/README.md) | [SECURITY.md](https://github.com/dsd-toolbox/dsd2pcm-rs/blob/main/SECURITY.md) |
+| dsd-upsample-rs | [quality](https://github.com/dsd-toolbox/dsd-upsample-rs/blob/main/docs/quality/README.md) | [SECURITY.md](https://github.com/dsd-toolbox/dsd-upsample-rs/blob/main/SECURITY.md) |
 | audioproof | [accuracy](https://github.com/dsd-toolbox/audioproof/blob/main/docs/accuracy.md) | [SECURITY.md](https://github.com/dsd-toolbox/audioproof/blob/main/SECURITY.md) |
 | scarletbook-rs | see its [README](https://github.com/dsd-toolbox/scarletbook-rs#readme) | [SECURITY.md](https://github.com/dsd-toolbox/scarletbook-rs/blob/main/SECURITY.md) |
 
-<!-- TODO-RELEASE: the quality page links of dsd2pcm-rs and dsd-upsample-rs exist once their documentation branches are merged. -->
 
 ## Check a download
 

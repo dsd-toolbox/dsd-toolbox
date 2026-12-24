@@ -52,10 +52,10 @@ cd guide
 cargo add -q scarletbook@=1.4.0
 # /facts
 # facts:release source=crates name=dsd2pcm fmt="cargo add -q dsd2pcm@={version}"
-cargo add -q dsd2pcm@=0.3.1
+cargo add -q dsd2pcm@=0.3.2
 # /facts
 # facts:release source=crates name=dsd-upsample fmt="cargo add -q dsd-upsample@={version}"
-cargo add -q dsd-upsample@=0.2.0
+cargo add -q dsd-upsample@=0.3.1
 # /facts
 cat > src/main.rs <<'EOF'
 use std::{fs::File, io::BufReader, path::Path};
@@ -110,7 +110,6 @@ To adapt the example:
 - **Headroom.** dsd-upsample makes its output 6 dB quieter by default, so that it never has
   to limit a legal DSD signal.
 
-<!-- TODO-RELEASE: the example was compiled on 2026-12-24 with scarletbook 1.4.0, dsd2pcm 0.3.1 and dsd-upsample 0.2.0, the newest on crates.io that day. When dsd-upsample 0.4.0 is on crates.io: compile again, refresh the three generated lines. -->
 
 ## scarletbook: read an image
 
@@ -189,7 +188,6 @@ command = "dsd2pcm {input} {output} --rate 176400"
 Reference: the project's [README](https://github.com/dsd-toolbox/audioproof#readme) and its
 [options page](https://github.com/dsd-toolbox/audioproof/blob/main/docs/options.md).
 
-<!-- TODO-RELEASE: run the suite above with the published audioproof 0.3.0 before the pull request; check the two notes (3.01 dB, not measurable) against the 0.3.0 changelog and accuracy page; take the version from the release page. -->
 
 ## sacdfs: images as files
 
