@@ -11,8 +11,8 @@ A region is text between two markers. In prose, tables and fenced blocks' surrou
 
 and inside a fenced block (the markers are shell comments, so the block still runs):
 
-    # facts:install kind=pipx-git repo=dsd-toolbox/dsd-measure
-    pipx install git+https://github.com/dsd-toolbox/dsd-measure@v0.1.1
+    # facts:install kind=cargo name=dsd2pcm-cli pin=1
+    cargo install dsd2pcm-cli@0.3.1
     # /facts
 
 `generate` rewrites every region. `check` exits 1 and prints a diff when a region is stale,

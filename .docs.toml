@@ -21,4 +21,4 @@ code = []
 
 [run]
 # docs-run: package names a block may install with packages= (every other name is refused)
-packages = ["sudo", "gcc", "git", "python3-pip", "pipx"]
+packages = []

@@ -12,7 +12,7 @@ Careless code does not ship. Every release has a written test plan that is run e
 byte-identity and golden checks against the previous release and against reference output,
 fuzzing, sanitizers and leak soaks, and corpora of real files. Every Quick start and every
 command in the documentation is run on the release it describes. Audio measurements can be
-reproduced with [dsd-measure](https://github.com/dsd-toolbox/dsd-measure), whose own accuracy is
+reproduced with [audioproof](https://github.com/dsd-toolbox/audioproof), whose own accuracy is
 documented. An independent security review can stop a release. Known limits are written down,
 not hidden.
 
@@ -27,14 +27,14 @@ not hidden.
 | [beets‑pysacd](https://github.com/dsd-toolbox/beets-pysacd) | being added | [ci.yml](https://github.com/dsd-toolbox/beets-pysacd/blob/main/.github/workflows/ci.yml) | yes: [fuzz.yml](https://github.com/dsd-toolbox/beets-pysacd/blob/main/.github/workflows/fuzz.yml) | – | – | [SECURITY.md](https://github.com/dsd-toolbox/beets-pysacd/blob/main/SECURITY.md) |
 | [scarletbook‑rs](https://github.com/aclater/scarletbook-rs) | being added | [ci.yml](https://github.com/aclater/scarletbook-rs/blob/main/.github/workflows/ci.yml) | yes: [fuzz/README.md](https://github.com/aclater/scarletbook-rs/blob/main/fuzz/README.md) | [performance](https://github.com/aclater/scarletbook-rs/blob/main/docs/performance.md) | – | [SECURITY.md](https://github.com/aclater/scarletbook-rs/blob/main/SECURITY.md) |
 | [dsd2pcm‑rs](https://github.com/dsd-toolbox/dsd2pcm-rs) | being added; [testing](https://github.com/dsd-toolbox/dsd2pcm-rs/blob/main/docs/testing.md) covers soaks, leaks, Miri and TSan | [ci.yml](https://github.com/dsd-toolbox/dsd2pcm-rs/blob/main/.github/workflows/ci.yml) | yes: [fuzzing](https://github.com/dsd-toolbox/dsd2pcm-rs/blob/main/docs/fuzzing.md) | [performance](https://github.com/dsd-toolbox/dsd2pcm-rs/blob/main/docs/performance.md) | being added | [SECURITY.md](https://github.com/dsd-toolbox/dsd2pcm-rs/blob/main/SECURITY.md) |
-| [dsd‑measure](https://github.com/dsd-toolbox/dsd-measure) | being added | being added | no | – | [footprint](https://github.com/dsd-toolbox/dsd-measure/blob/main/docs/footprint.md), [examples](https://github.com/dsd-toolbox/dsd-measure/blob/main/examples/README.md) | [SECURITY.md](https://github.com/dsd-toolbox/dsd-measure/blob/main/SECURITY.md) |
+| [audioproof](https://github.com/dsd-toolbox/audioproof) | [release](https://github.com/dsd-toolbox/audioproof/blob/main/docs/release.md) | [ci.yml](https://github.com/dsd-toolbox/audioproof/blob/main/.github/workflows/ci.yml), [what runs when](https://github.com/dsd-toolbox/audioproof/blob/main/docs/ci.md) | yes: [fuzz](https://github.com/dsd-toolbox/audioproof/tree/main/fuzz) | [performance](https://github.com/dsd-toolbox/audioproof/blob/main/docs/performance.md) | [accuracy](https://github.com/dsd-toolbox/audioproof/blob/main/docs/accuracy.md), [footprint](https://github.com/dsd-toolbox/audioproof/blob/main/docs/footprint.md) | [SECURITY.md](https://github.com/dsd-toolbox/audioproof/blob/main/SECURITY.md) |
 | [sacd‑spec](https://github.com/aclater/sacd-spec) | – (no code; [corpus](https://github.com/aclater/sacd-spec/blob/main/corpus/README.md)) | [docs-links.yml](https://github.com/aclater/sacd-spec/blob/main/.github/workflows/docs-links.yml) | – | – | – | [SECURITY.md](https://github.com/aclater/sacd-spec/blob/main/SECURITY.md) |
 
-dsd-measure follows the published practice of
+audioproof follows the published practice of
 [Archimago](https://archimago.blogspot.com/),
 [Audio Science Review](https://www.audiosciencereview.com/) and
-[Stereophile](https://www.stereophile.com/content/measurements-maps-precision), and shows its own
-measurement floor next to every result, so a good device is not hidden by the tool.
+[Stereophile](https://www.stereophile.com/content/measurements-maps-precision), and records its own
+measurement floor with every result, so a good device is not hidden by the tool.
 
 ## Check it yourself
 
@@ -51,18 +51,18 @@ measurement floor next to every result, so a good device is not hidden by the to
      --source-ref refs/tags/v0.1.1 --deny-self-hosted-runners
    ```
 
-2. **Reproduce the measurements.** dsd-measure's Quick start measures its reference decoder and
-   modulator and writes a report with its own floor shown:
+2. **Reproduce the measurements.** This measures audioproof's own reference modulator at DSD64. The result is one file
+   with every figure, the floor of the tool itself among them:
 
-   <!-- docs-run: packages=sudo,gcc,git,python3-pip,pipx expect="^Finished in" expect="dsd-measure {version}" -->
+   <!-- docs-run: expect="^wrote report/results.json" expect="audioproof {version}" -->
    ```sh
-   sudo dnf install -y gcc git python3-pip pipx
-   # facts:install kind=pipx-git repo=dsd-toolbox/dsd-measure
-   pipx install git+https://github.com/dsd-toolbox/dsd-measure@v0.1.3
+   # facts:install kind=download repo=dsd-toolbox/audioproof asset=x86_64-unknown-linux-gnu
+   curl -LO https://github.com/dsd-toolbox/audioproof/releases/download/v0.2.1/audioproof-0.2.1-x86_64-unknown-linux-gnu.tar.gz
    # /facts
-   dsd-measure --version
-   dsd-measure init
-   dsd-measure run suite.toml
+   tar xzf audioproof-*-x86_64-unknown-linux-gnu.tar.gz
+   install -Dm755 audioproof-*-x86_64-unknown-linux-gnu/audioproof ~/.local/bin/audioproof
+   audioproof --version
+   audioproof quick reference --class B
    ```
 
 3. **Run a project's tests.** For example dsd2pcm-rs, which checks its output against its
@@ -87,7 +87,7 @@ Each project says what it does not do and how it behaves at the edges:
 - [pysacd security and hostile images](https://github.com/dsd-toolbox/pysacd/blob/master/docs/security.md)
 - [scarletbook-rs stability](https://github.com/aclater/scarletbook-rs/blob/main/docs/stability.md)
 - [dsd2pcm-rs robustness](https://github.com/dsd-toolbox/dsd2pcm-rs/blob/main/docs/design.md#robustness)
-- [dsd-measure reference floor](https://github.com/dsd-toolbox/dsd-measure/blob/main/docs/footprint.md#the-reference-floor)
+- [audioproof methodology limits](https://github.com/dsd-toolbox/audioproof/blob/main/docs/methodology-limits.md) and [reference floor](https://github.com/dsd-toolbox/audioproof/blob/main/docs/footprint.md#the-reference-floor)
 - [sacd-spec validation and limits](https://github.com/aclater/sacd-spec/blob/main/spec/07-validation-and-limits.md)
 
 ## See also

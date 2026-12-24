@@ -15,8 +15,8 @@ A fact is a marked region in Markdown. In prose, tables and around fenced blocks
 Inside a fenced block the markers are shell comments, so the block still runs:
 
 ```text
-# facts:install kind=pipx-git repo=dsd-toolbox/dsd-measure
-pipx install git+https://github.com/dsd-toolbox/dsd-measure@v0.1.1
+# facts:install kind=cargo name=dsd2pcm-cli pin=1
+cargo install dsd2pcm-cli@0.3.1
 # /facts
 ```
 

@@ -22,18 +22,18 @@ Everything here is checked against the **released** packages, not against any de
 | [scarletbook](#scarletbook-the-sacd-format-crate) | The clean-room SACD reader the others build on: TOC, audio, DST, DSF and DSDIFF layout | Rust, and a C library | `cargo add scarletbook` | MIT OR Apache-2.0 |
 | [dsd2pcm](#dsd2pcm-dsd-to-pcm) | DSD64 to 24-bit PCM, and reading and writing DSF, DFF and WAV | Rust, a C library and a command line | `cargo add dsd2pcm` | MIT OR Apache-2.0 |
 | [dsd-upsample](#dsd-upsample-pcm-to-dsd) | PCM or DSD to DSD64, DSD128, DSD256, DSD512 or DSD1024 | Rust, a C library and a command line | `cargo add dsd-upsample` | MIT OR Apache-2.0 |
-| [dsd-measure](#dsd-measure-measure-a-converter) | Measuring a DSD to PCM or PCM to DSD converter | A command line, `results.json` | `pipx install` from GitHub | MIT OR Apache-2.0 |
+| [audioproof](#audioproof-measure-a-converter) | Checking the audio quality of a DSD or PCM converter | A command line, `results.json`, and a Rust library | release archive, or built from source | MIT OR Apache-2.0 |
 | [sacdfs](#sacdfs-sacd-images-as-a-filesystem) | Showing SACD images as folders of DSF and WAV files | A filesystem (mount options) | release archive, packages, container | GPL-3.0-or-later |
 
 The licences are those of the published packages. The Rust libraries are permissive. pysacd and sacdfs are GPL: if you link pysacd into your own program or build on sacdfs, read what that licence asks of your program.
 
-Releases that this page was checked against: pysacd <!-- facts:release source=pypi name=pysacd fmt="{version}" -->0.6.0<!-- /facts -->, scarletbook <!-- facts:release source=crates name=scarletbook fmt="{version}" -->1.3.4<!-- /facts -->, dsd2pcm <!-- facts:release source=crates name=dsd2pcm fmt="{version}" -->0.2.1<!-- /facts -->, dsd-upsample <!-- facts:release source=crates name=dsd-upsample fmt="{version}" -->0.2.0<!-- /facts -->, dsd-measure <!-- facts:release repo=dsd-toolbox/dsd-measure fmt="{version}" -->0.1.3<!-- /facts --> and sacdfs <!-- facts:release repo=dsd-toolbox/sacdfs fmt="{version}" -->0.11.0<!-- /facts -->.
+Releases that this page was checked against: pysacd <!-- facts:release source=pypi name=pysacd fmt="{version}" -->0.6.0<!-- /facts -->, scarletbook <!-- facts:release source=crates name=scarletbook fmt="{version}" -->1.3.4<!-- /facts -->, dsd2pcm <!-- facts:release source=crates name=dsd2pcm fmt="{version}" -->0.2.1<!-- /facts -->, dsd-upsample <!-- facts:release source=crates name=dsd-upsample fmt="{version}" -->0.2.0<!-- /facts -->, audioproof <!-- facts:release repo=dsd-toolbox/audioproof fmt="{version}" -->0.2.1<!-- /facts --> and sacdfs <!-- facts:release repo=dsd-toolbox/sacdfs fmt="{version}" -->0.11.0<!-- /facts -->.
 
 ### Set up to follow along
 
 The examples work in one folder and use an image named `album.iso`. Use your own image, or let the setup of this page's tests generate a tiny synthetic one (a stereo area of three short tracks of test signals, no real music). You need Python 3.10 or later with `venv`, a Rust toolchain (1.85 or later) and a C compiler.
 
-<!-- docs-run: setup="dnf -y -q --setopt=install_weak_deps=False install gcc git cargo python3-pip python3-numpy pipx && git clone -q --depth 1 --branch v0.6.0 https://github.com/dsd-toolbox/pysacd /tmp/pysacd-src && python3 -I /tmp/pysacd-src/tools/docs_fixtures.py ~" expect="^album.iso" -->
+<!-- docs-run: setup="dnf -y -q --setopt=install_weak_deps=False install gcc git cargo python3-pip python3-numpy && git clone -q --depth 1 --branch v0.6.0 https://github.com/dsd-toolbox/pysacd /tmp/pysacd-src && python3 -I /tmp/pysacd-src/tools/docs_fixtures.py ~" expect="^album.iso" -->
 ```sh
 ls album.iso
 ```
@@ -370,29 +370,33 @@ dsd-upsample --help
 
 `dsd-upsample IN OUT --rate 256` is the whole interface for one file; `--out-dir` with `--json` converts a batch and prints one JSON object per line (progress and done events), which is the way to drive it from another program.
 
-## dsd-measure: measure a converter
+## audioproof: measure a converter
 
-dsd-measure measures a DSD to PCM decoder (class A) or a PCM to DSD modulator (class B) with synthetic test signals, the way audio reviewers do, and writes a report. It has no documented library API: you drive it from the command line, describe devices in a TOML suite file, and read `results.json`. It installs from GitHub with pipx (Python 3.11 or later and a C compiler, for its reference modulator); it is not on PyPI.
+audioproof measures a DSD to PCM decoder (class A), a PCM to DSD modulator (class B) or a DSD to DSD converter (class C) with synthetic test signals. It is made for continuous integration: you describe devices in a TOML suite file, read `results.json`, and use the exit status. It is one program without other parts. The release has it for Linux (x86-64 and ARM) and Windows x64; everywhere else it builds from source with Rust 1.85 or later. It is not on crates.io.
 
-<!-- docs-run: skip="the example below runs the same line" -->
+<!-- docs-run: skip="the example below runs the same lines" -->
 ```sh
-# facts:install kind=pipx-git repo=dsd-toolbox/dsd-measure
-pipx install git+https://github.com/dsd-toolbox/dsd-measure@v0.1.3
+# facts:install kind=download repo=dsd-toolbox/audioproof asset=x86_64-unknown-linux-gnu
+curl -LO https://github.com/dsd-toolbox/audioproof/releases/download/v0.2.1/audioproof-0.2.1-x86_64-unknown-linux-gnu.tar.gz
 # /facts
+tar xzf audioproof-*-x86_64-unknown-linux-gnu.tar.gz
+install -Dm755 audioproof-*-x86_64-unknown-linux-gnu/audioproof ~/.local/bin/audioproof
 ```
 
-The reference pages are the [command line options and suite file](https://github.com/dsd-toolbox/dsd-measure/blob/main/docs/options.md), the [user guide](https://github.com/dsd-toolbox/dsd-measure/blob/main/docs/user-guide.md) and [how to use it in CI](https://github.com/dsd-toolbox/dsd-measure/blob/main/docs/ci-gate.md).
+The reference pages are the [command line options and suite file](https://github.com/dsd-toolbox/audioproof/blob/v0.2.1/docs/options.md), the [library interface](https://github.com/dsd-toolbox/audioproof/blob/v0.2.1/crates/audioproof/API.md) and [what the figures can and cannot show](https://github.com/dsd-toolbox/audioproof/blob/v0.2.1/docs/methodology-limits.md).
 
 ### Example: measure a command-line converter
 
 A device is any command that takes `{input}` and writes `{output}`. This suite measures the dsd2pcm command line as a class A device; the gate profile takes a few seconds.
 
-<!-- docs-run: timeout=1500 expect="^Result:" -->
+<!-- docs-run: timeout=1500 expect="^dsd2pcm: measured" -->
 ```sh
 cargo install --quiet --locked dsd2pcm-cli --root ~/.local
-# facts:install kind=pipx-git repo=dsd-toolbox/dsd-measure
-pipx install git+https://github.com/dsd-toolbox/dsd-measure@v0.1.3
+# facts:install kind=download repo=dsd-toolbox/audioproof asset=x86_64-unknown-linux-gnu
+curl -LO https://github.com/dsd-toolbox/audioproof/releases/download/v0.2.1/audioproof-0.2.1-x86_64-unknown-linux-gnu.tar.gz
 # /facts
+tar xzf audioproof-*-x86_64-unknown-linux-gnu.tar.gz
+install -Dm755 audioproof-*-x86_64-unknown-linux-gnu/audioproof ~/.local/bin/audioproof
 cat > suite.toml <<'EOF'
 [suite]
 name = "dsd2pcm"
@@ -401,19 +405,17 @@ out = "report"
 
 [[device]]
 name = "dsd2pcm"
-adapter = "cli"
-class = "A"               # A: DSD to PCM. B: PCM to DSD
+class = "A"               # A: DSD to PCM. B: PCM to DSD. C: DSD to DSD
 command = "dsd2pcm {input} {output} --rate 176400"
 EOF
-dsd-measure run suite.toml --plan
-dsd-measure run suite.toml
+audioproof run suite.toml && echo "dsd2pcm: measured"
 ```
 
-What you get, in `report/dsd2pcm/`: `index.html` and `index.md` (the report, opening with one `Result:` sentence), `results.json`, `results.csv`, `provenance.json` and `plots/`. The same `Result:` sentence is the last line of the terminal output.
+What you get, in `report/dsd2pcm/`: `results.json` with every figure, and `plots/`.
 
-**Reading `results.json`.** Its top-level keys are `headline` (the `Result:` sentence), `conclusions` (a list with `id`, `verdict`, `label` and `text`), `metrics`, `device_versions`, `not_run` and `notes`. `metrics` starts with `analysis_version`, `device_class` and `dsd_rate`, then holds one object per test, for example `tone_0dbsacd.sinad_db` and `dynamic_range.dr_a_db`:
+**Reading `results.json`.** Its top-level keys are `run` (the conditions: profile, rates, tests), `metrics`, `not_run` (tests without a figure, with the reason), `not_applicable`, `errors` (tests that failed) and `notes`. `metrics` starts with `analysis_version`, `device_class` and `dsd_rate`, then holds one object per test, for example `tone_0dbsacd.sinad_db` and `dynamic_range.dr_a_db`. Do not use the ringing, group delay and filter corners of a DSD to PCM converter (`impulse`, `group_delay_us`, `filter_summary`) from 0.2.1: they can be noise of the test signal, also where a number stands.
 
-<!-- docs-run: expect="^analysis version 2" -->
+<!-- docs-run: expect="^analysis version 4" -->
 ```sh
 python3 - <<'EOF'
 import json
@@ -422,15 +424,15 @@ r = json.load(open("report/dsd2pcm/results.json"))
 m = r["metrics"]
 print("analysis version", m["analysis_version"], "class", m["device_class"])
 print("SINAD at 1 kHz, 0 dB SACD:", round(m["tone_0dbsacd"]["sinad_db"], 1), "dB")
-print(r["headline"])
+print("failed tests:", r["errors"])
 EOF
 ```
 
-**Exit status.** 0: everything ran. 1: the report was written but some tests raised an error. 2: a fatal error (bad suite file, a tool that is not installed or fails its pre-flight), with no report. 130: interrupted. `dsd-measure gate OLD NEW` compares two reports of the same suite and exits 1 when a figure of `NEW` is worse than `OLD` beyond its repeatability, which turns a measurement into a regression test.
+**Exit status.** 0: everything that was asked for was measured. 1: a test failed, nothing was measured, or the suite file has a mistake; a test you named with `--only` and that could not run counts as failed. 2: a wrong option on the command line, or a suite file that is not there. `audioproof gate OLD NEW` compares two results of the same suite and exits 1 when a figure of `NEW` is worse than `OLD` beyond its repeatability, or missing. That turns a measurement into a regression test.
 
-**Threads and cancellation.** A run uses worker processes (`-j N`, or the `DSD_MEASURE_JOBS` variable; the report does not depend on how many), and Ctrl-C stops it with status 130. There is no progress callback; `--plan` prints the work and an estimated time first.
+**Threads and cancellation.** Up to four tests run at a time (`--jobs N`; the figures do not depend on it). `--timeout SECONDS` is the longest time a converter may take for one file. `--json` prints the progress as one JSON object per line on standard error.
 
-**Stability.** There is no stated compatibility promise before 1.0. The figures in `results.json` carry an `analysis_version`, and `dsd-measure gate` refuses to compare results of different analysis versions, so pin the version you measure with and read the [changelog](https://github.com/dsd-toolbox/dsd-measure/blob/main/CHANGELOG.md) when you update. Treat key names beyond those listed here as subject to change.
+**Stability.** There is no stated compatibility promise before 1.0. The figures in `results.json` carry an `analysis_version`, and `audioproof gate` refuses to compare results of different analysis versions, so pin the version you measure with and read the [changelog](https://github.com/dsd-toolbox/audioproof/blob/main/CHANGELOG.md) when you update. Treat key names beyond those listed here as subject to change.
 
 ## sacdfs: SACD images as a filesystem
 
@@ -487,7 +489,7 @@ This pipeline takes one track from a disc image to a DSD256 file and measures th
 1. **pysacd** extracts the track to DSF.
 2. **dsd2pcm** converts the DSF to 24-bit PCM at 176.4 kHz.
 3. **dsd-upsample** turns the PCM into DSD256.
-4. **dsd-measure** measures dsd-upsample as a PCM to DSD modulator.
+4. **audioproof** measures dsd-upsample as a PCM to DSD modulator.
 
 The first step reuses `extract.py` from above. Steps 2 and 3 are one small Rust program that calls both libraries (the two crates share the container code, and their versions can differ, which Cargo handles):
 
@@ -514,9 +516,9 @@ cargo run -q --bin pipeline
 ls -l pipeline256.dsf
 ```
 
-Step 4 measures dsd-upsample as a class B device, a PCM to DSD modulator at DSD256. The `{input}` file is a WAV that dsd-measure makes and `{output}` the DSF the tool writes:
+Step 4 measures dsd-upsample as a class B device, a PCM to DSD modulator at DSD256. The `{input}` file is a WAV that audioproof makes and `{output}` the DSF the tool writes. dsd-upsample leaves headroom and writes its output 12.02 dB lower. Every figure refers to the level of the input, so that changes none; `gain_db` declares it, and `gain_error_db` in the result shows what is left:
 
-<!-- docs-run: timeout=1500 expect="^Result:" -->
+<!-- docs-run: timeout=1500 expect="^dsd-upsample: measured" -->
 ```sh
 cargo install --quiet --locked dsd-upsample-cli --root ~/.local
 cat > modulator.toml <<'EOF'
@@ -527,15 +529,15 @@ out = "report-modulator"
 
 [[device]]
 name = "dsd-upsample"
-adapter = "cli"
 class = "B"
+dsd_rate = 11289600       # DSD256
+gain_db = 12.0206
 command = "dsd-upsample {input} {output} --rate 256"
-output_ext = "dsf"
 EOF
-dsd-measure run modulator.toml
+audioproof run modulator.toml && echo "dsd-upsample: measured"
 ```
 
-The same suite file can hold both devices, so one run measures the decoder and the modulator side by side and writes a comparison report.
+The same suite file can hold both devices, so one run measures the decoder and the modulator; each gets a folder of its own in the report.
 
 ## Coming
 
