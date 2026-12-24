@@ -43,7 +43,7 @@ You need Rust 1.85 or later ([rustup.rs](https://rustup.rs) installs it). The ex
 small test image from the sacd-spec test set (public domain, a test signal, no music). Use
 your own image if you like. The versions are pinned to those the example was compiled with.
 
-<!-- docs-run: timeout=1500 expect="^dsd256: 11289600 Hz" -->
+<!-- docs-run: timeout=1500 setup="dnf -y -q --setopt=install_weak_deps=False install gcc cargo" expect="^dsd256: 11289600 Hz" -->
 ```sh
 curl -fsSLo album.iso https://github.com/dsd-toolbox/sacdfs/raw/main/tests/corpus/images/album-set-disc-2-of-3.iso
 cargo new -q guide
@@ -191,7 +191,7 @@ command = "dsd2pcm {input} {output} --rate 176400"
   also where a number stands.
 
 Reference: the project's [README](https://github.com/dsd-toolbox/audioproof#readme) and its
-[options page](https://github.com/dsd-toolbox/audioproof/blob/main/docs/options.md).
+[options page](https://github.com/dsd-toolbox/audioproof/blob/v0.2.1/docs/options.md).
 
 
 ## sacdfs: images as files

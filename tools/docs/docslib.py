@@ -18,9 +18,9 @@ from pathlib import Path
 CONFIG_NAME = ".docs.toml"
 FOOTER = "Part of the [DSD Toolbox](https://github.com/dsd-toolbox/dsd-toolbox)."
 ORG = "dsd-toolbox"
-# Repositories that moved from the aclater account to the dsd-toolbox organisation. scarletbook-rs
-# and sacd-spec stay under aclater and are deliberately not listed. Add more in .docs.toml (moved_repos).
-MOVED_REPOS = ["sacdfs", "pysacd", "beets-pysacd", "dsd2pcm-rs", "dsd-measure", "dsd-toolbox"]
+# Repositories that moved from the aclater account to the dsd-toolbox organisation. Add more in
+# .docs.toml (moved_repos).
+MOVED_REPOS = ["sacdfs", "pysacd", "beets-pysacd", "dsd2pcm-rs", "dsd-measure", "dsd-toolbox", "scarletbook-rs", "sacd-spec"]
 SKIP_DIRS = {".git", ".docs-tools", ".base", "node_modules", "target", "venv", ".venv", "__pycache__", "build", "dist"}
 AGENT_FILES = {"AGENTS.md", "CLAUDE.md"}
 

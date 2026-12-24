@@ -13,7 +13,7 @@ allow_words = ["center"]              # "Media Center" is a product name
 proper_nouns = ["Quality"]
 
 [audit]
-history = ["RELEASES.md"]
+history = ["DECISIONS.md", "RELEASES.md"]
 
 [touched]
 # No code here: a change to a table of facts is a docs change by definition.

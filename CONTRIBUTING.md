@@ -9,7 +9,8 @@ checks. Code lives in the project repositories. Each says how to build and test 
 
 ## Changes to this repository
 
-Open a pull request against `main`. Before you do, run the documentation checks:
+Open a pull request against `main`. The branch is protected: changes come in by pull request only, and it
+cannot be force-pushed or deleted. Before you do, run the documentation checks:
 
 <!-- docs-run: skip="runs in a checkout of this repository" -->
 ```sh

@@ -23,7 +23,7 @@ digital audio into sound.
 |---|---|
 | Play the discs on a player or DAC that plays DSD | sacdfs shows every track as a DSF file. Play those |
 | Play the discs on a player that cannot play DSD | sacdfs also shows every track as a WAV file. Play those |
-| Get DSD128, DSD256 or DSD512 while you play | Start sacdfs with `--upsample dsd256` ([how](https://github.com/dsd-toolbox/sacdfs/blob/main/docs/user-guide.md#dsd128-dsd256-and-dsd512---upsample)). Check that your DAC supports the rate |
+| Get DSD128, DSD256 or DSD512 while you play | Start sacdfs with `--upsample dsd256` ([how](https://github.com/dsd-toolbox/sacdfs/blob/main/docs/user-guide.md#listening-in-dsd128-dsd256-and-dsd512---upsample)). Check that your DAC supports the rate |
 | Keep single tracks as files | Copy them out of the folder that sacdfs shows |
 | Turn DSF files into WAV files | [dsd2pcm](https://github.com/dsd-toolbox/dsd2pcm-rs#quick-start), one command for each file |
 | Turn DSF, WAV or FLAC files into DSD128 up to DSD1024 files | [dsd-upsample](https://github.com/dsd-toolbox/dsd-upsample-rs#quick-start), one command for a file or a folder |
