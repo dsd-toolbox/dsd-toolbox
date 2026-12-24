@@ -178,11 +178,18 @@ command = "dsd2pcm {input} {output} --rate 176400"
 - `audioproof gate OLD NEW` compares two results and exits with status 1 when a figure got
   worse by more than its repeatability. That makes the measurement a regression test.
 - The results carry an `analysis_version`; results of different versions are not compared.
+- The old Python releases (0.1.0 to 0.1.4, named dsd-measure) wrote tone levels 3.01 dB too
+  low in `results.json` and `results.csv`. The
+  [changelog](https://github.com/dsd-toolbox/audioproof/blob/main/CHANGELOG.md) names the
+  figures and how to correct them.
+- For a DSD to PCM converter with an output of 88.2 kHz or more, the filter type, ringing,
+  cut-off and group delay read "not measurable". The noise of the test signal hides them, so
+  do not quote or compare such figures from other sources.
 
 Reference: the project's [README](https://github.com/dsd-toolbox/audioproof#readme) and its
 [options page](https://github.com/dsd-toolbox/audioproof/blob/main/docs/options.md).
 
-<!-- TODO-RELEASE: run the suite above with the published audioproof 0.3.0 before the pull request. -->
+<!-- TODO-RELEASE: run the suite above with the published audioproof 0.3.0 before the pull request; check the two notes (3.01 dB, not measurable) against the 0.3.0 changelog and accuracy page; take the version from the release page. -->
 
 ## sacdfs: images as files
 
