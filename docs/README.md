@@ -8,7 +8,7 @@ Every document in the DSD Toolbox overview repository, grouped by what it is for
 
 ## Use
 
-- **[API guide](api-guide.md)**: use pysacd, scarletbook, dsd2pcm, dsd-upsample, dsd-measure and sacdfs from your own code, and chain them together
+- **[API guide](api-guide.md)**: use pysacd, scarletbook, dsd2pcm, dsd-upsample, audioproof and sacdfs from your own code, and chain them together
 
 ## Reference
 
@@ -37,4 +37,4 @@ Every document in the DSD Toolbox overview repository, grouped by what it is for
 
 - [sacdfs](https://github.com/dsd-toolbox/sacdfs): play SACD images as DSF and WAV tracks
 - [pysacd](https://github.com/dsd-toolbox/pysacd): extract and convert SACD images
-- [dsd-measure](https://github.com/dsd-toolbox/dsd-measure): measure DSD and PCM converters
+- [audioproof](https://github.com/dsd-toolbox/audioproof): check the audio quality of DSD and PCM converters

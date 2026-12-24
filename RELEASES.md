@@ -7,7 +7,7 @@ scarletbook-rs, the usual semantic-versioning rules apply.
 
 This page summarises public release notes only. The sources are each project's `CHANGELOG.md`,
 its GitHub releases and its milestones; for any detail, they win. Newest first. The release column of the table is generated from the
-GitHub releases, so it shows the publish date; the sections below show the date in each project's changelog, which can differ by a day. The newest release is dated <!-- facts:latest-date repos=dsd-toolbox/sacdfs,dsd-toolbox/pysacd,dsd-toolbox/beets-pysacd,aclater/scarletbook-rs,dsd-toolbox/dsd2pcm-rs,dsd-toolbox/dsd-measure,dsd-toolbox/dsd-upsample-rs,dsd-toolbox/dsdup-gst,dsd-toolbox/ffmpeg-dsf -->2026-12-16<!-- /facts -->.
+GitHub releases, so it shows the publish date; the sections below show the date in each project's changelog, which can differ by a day. The newest release is dated <!-- facts:latest-date repos=dsd-toolbox/sacdfs,dsd-toolbox/pysacd,dsd-toolbox/beets-pysacd,aclater/scarletbook-rs,dsd-toolbox/dsd2pcm-rs,dsd-toolbox/audioproof,dsd-toolbox/dsd-upsample-rs,dsd-toolbox/dsdup-gst,dsd-toolbox/ffmpeg-dsf -->2026-12-16<!-- /facts -->.
 
 | Project | Latest release | In progress |
 |---|---|---|
@@ -16,7 +16,7 @@ GitHub releases, so it shows the publish date; the sections below show the date 
 | [beets-pysacd](#beets-pysacd) | <!-- facts:release repo=dsd-toolbox/beets-pysacd fmt="{version} ({date})" -->0.2.3 (2026-11-25)<!-- /facts --> | nothing recorded |
 | [scarletbook-rs](#scarletbook-rs) | <!-- facts:release repo=aclater/scarletbook-rs fmt="{version} ({date})" -->1.3.4 (2026-12-16)<!-- /facts --> | nothing recorded |
 | [dsd2pcm-rs](#dsd2pcm-rs) | <!-- facts:release repo=dsd-toolbox/dsd2pcm-rs fmt="{version} ({date})" -->0.2.1 (2026-11-26)<!-- /facts --> | nothing recorded |
-| [dsd-measure](#dsd-measure) | <!-- facts:release repo=dsd-toolbox/dsd-measure fmt="{version} ({date})" -->0.1.3 (2026-11-25)<!-- /facts --> | 0.1.4 |
+| [audioproof](#audioproof) (was dsd-measure) | <!-- facts:release repo=dsd-toolbox/audioproof fmt="{version} ({date})" -->0.2.0 (2026-12-24)<!-- /facts --> | repeatability intervals, a matrix with other modulators and decoders |
 | [dsd-upsample-rs](#dsd-upsample-rs) | <!-- facts:release repo=dsd-toolbox/dsd-upsample-rs fmt="{version} ({date})" empty="not yet released" -->0.2.0 (2026-12-16)<!-- /facts --> | nothing recorded |
 | [dsdup-gst](#dsdup-gst) | <!-- facts:release repo=dsd-toolbox/dsdup-gst fmt="{version} ({date})" empty="not yet released" -->0.1.0 (2026-11-25)<!-- /facts --> | nothing recorded |
 | [ffmpeg-dsf](#ffmpeg-dsf) | <!-- facts:release repo=dsd-toolbox/ffmpeg-dsf fmt="{version} ({date})" empty="not yet released" -->0.1.0 (2026-11-25)<!-- /facts --> | nothing recorded |
@@ -788,10 +788,26 @@ and Windows x86_64.
 Releases: [0.1.0](https://github.com/dsd-toolbox/dsd2pcm-rs/releases/tag/v0.1.0) (2026-11-23),
 [0.1.1](https://github.com/dsd-toolbox/dsd2pcm-rs/releases/tag/v0.1.1) (2026-11-23).
 
-## dsd-measure
+## audioproof
+
+Checks the audio quality of DSD and PCM converters, made for continuous integration. It was called dsd-measure until December
+2026; links to the old address are forwarded, GitHub Actions at the old address are not.
+
+### 0.2 line
+
+The first Rust version, and the first one called audioproof: one program without Python, and a library.
+
+- **0.2.0 (2026-12-24):** measures DSD to PCM, PCM to DSD and DSD to DSD converters; `null` compares decoders on the same file,
+  `modcheck` judges modulators at DSD512 and DSD1024, `gate` compares two results, `audio-verify` checks a FLAC decoder.
+  Nothing measured is never a pass. Programs for Linux (x86-64 and ARM) and Windows, with checksums.
+  The report pages of the Python version are not there yet.
 
 ### 0.1 line
 
+The Python version. It is no longer maintained; its tags stay as history. **It wrote tone levels 3.01 dB too low** in
+`results.json` and `results.csv`; [the changelog](https://github.com/dsd-toolbox/audioproof/blob/main/CHANGELOG.md) says which figures and how to correct them.
+
+- **0.1.4 (2026-12-18):** the last Python release.
 - **0.1.3 (2026-11-25):** a faster run (cached test signals, parallel runs), a `gate` profile and `dsd-measure gate OLD NEW`
   that fail when a figure is worse beyond its measured repeatability, a reusable GitHub Actions step for it, and fixes to the null
   test and to 48 kHz-family input. Compare figures only between runs of the same version.
