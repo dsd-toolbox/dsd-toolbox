@@ -177,6 +177,11 @@ command = "dsd2pcm {input} {output} --rate 176400"
 - `audioproof gate OLD NEW` compares two results and exits with status 1 when a figure got
   worse by more than its repeatability. That makes the measurement a regression test.
 - The results carry an `analysis_version`; results of different versions are not compared.
+- A converter that lowers the level on purpose, as dsd-upsample does for headroom, declares
+  it with `gain_db` in its `[[device]]` block. Every figure refers to the level of the
+  input, so the key changes none; `gain_error_db` in the result shows what is left.
+- Exit status of `audioproof run`: 0 when everything asked for was measured, 1 when a test
+  failed or nothing was measured, 2 for a wrong option or a missing suite file.
 - The old Python releases (0.1.0 to 0.1.4, named dsd-measure) wrote tone levels 3.01 dB too
   low in `results.json` and `results.csv`. The
   [changelog](https://github.com/dsd-toolbox/audioproof/blob/main/CHANGELOG.md) names the
