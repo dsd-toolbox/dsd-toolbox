@@ -24,5 +24,8 @@ code = []
 packages = []
 
 [readme]
-# "How they work together" is the map this repository exists for.
-allow_extra = ["How they work together"]
+
+[[lint.ignore]]
+path = "README.md"
+rule = "readme-sections"
+reason = "the quick start comes before the project list: a listener needs one tool and must find it on the first screen"
