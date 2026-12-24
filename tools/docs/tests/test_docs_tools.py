@@ -320,14 +320,16 @@ class LintTests(Base):
         self.assertEqual(lint(self.repo({"README.md": ok})), [])
 
     def test_text_rules_leave_code_and_names_alone(self):
-        ok = ("Use `--color` and `sacd-extract`, see [sacd-spec](https://github.com/aclater/sacd-spec), "
+        ok = ("Use `--color` and `sacd-extract`, see [sacd-spec](https://github.com/dsd-toolbox/sacd-spec), "
               "the file `a.iso`, and https://example.org/sacd/ISO. The SACD image (ISO) is byte-identical.\n\n"
               "```sh\nsacdfs --color /mnt/iso\n```\n")
         self.assertEqual(lint(self.repo({"CONTRIBUTING.md": "# Contributing\n\n" + ok})), [])
 
-    def test_scarletbook_and_sacd_spec_stay_under_aclater(self):
+    def test_scarletbook_and_sacd_spec_moved_to_org(self):
         line = "See https://github.com/aclater/scarletbook-rs and https://github.com/aclater/sacd-spec."
-        self.assertEqual(lint(self.repo({"CONTRIBUTING.md": f"# Contributing\n\n{line}\n"})), [])
+        self.assertEqual(lint(self.repo({"CONTRIBUTING.md": f"# Contributing\n\n{line}\n"})), ["old-owner"])
+        ok = "See https://github.com/dsd-toolbox/scarletbook-rs and https://github.com/dsd-toolbox/sacd-spec."
+        self.assertEqual(lint(self.repo({"CONTRIBUTING.md": f"# Contributing\n\n{ok}\n"})), [])
 
     def test_suppression_needs_a_reason(self):
         text = "# Contributing\n\n<!-- docs-lint: ignore terminology -- quoted from the vendor -->\nPlays sacd discs.\n"

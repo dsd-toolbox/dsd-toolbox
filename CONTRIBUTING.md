@@ -1,41 +1,55 @@
 # Contributing
 
-How changes are reviewed and released is in [docs/ci-cd.md](docs/ci-cd.md).
+This repository holds the overview pages of the DSD Toolbox and the shared documentation
+checks. Code lives in the project repositories. Each says how to build and test it:
+[sacdfs](https://github.com/dsd-toolbox/sacdfs/blob/main/CONTRIBUTING.md),
+[dsd2pcm-rs](https://github.com/dsd-toolbox/dsd2pcm-rs/blob/main/CONTRIBUTING.md),
+[dsd-upsample-rs](https://github.com/dsd-toolbox/dsd-upsample-rs/blob/main/CONTRIBUTING.md),
+[audioproof](https://github.com/dsd-toolbox/audioproof/blob/main/CONTRIBUTING.md).
 
-## Issues: milestones, labels and claiming
+## Changes to this repository
 
-Every open issue says which release it is for, how important it is, where it stands, and
-what kind of agent should work on it. This repository holds the overview; the same scheme applies to every DSD Toolbox project
-repository. The issue list then shows what's up without opening each issue.
+Open a pull request against `main`. The branch is protected: changes come in by pull request only, and it
+cannot be force-pushed or deleted. Before you do, run the documentation checks:
 
-- **Milestone:** the release it is planned for (`0.2.0`, `0.3.0`, ...) or `Later`. Umbrella
-  issues have no milestone.
-- **Priority:**
-  - `P1`: must be in its milestone's release;
-  - `P2`: planned for it, can slip one release;
-  - `P3`: nice to have.
-- **Status:**
-  - `status: in progress`: claimed and being worked on;
-  - `status: in review`: a PR is open;
-  - `status: fixed on main`: merged. The issue stays open until the release ships and has
-    been verified, then it is closed.
-  - `status: needs decision`: waiting on the owner.
-- **Type:** `bug`, `enhancement`, `performance`, `documentation`, `plan`, or `tracking`
-  (umbrella and design issues that track other work).
-- **Model:**
-  - `model: opus` for hard work: concurrency, performance, design, unexplained bugs;
-  - `model: sonnet` for routine work: well-specified features, tests, docs, CI.
+<!-- docs-run: skip="runs in a checkout of this repository" -->
+```sh
+python3 -I tools/docs/docs_lint.py .
+python3 -I tools/docs/docs_links.py .
+python3 -I -m unittest discover -s tools/docs/tests
+```
 
-**Claiming.** Before starting on an issue, check that nobody has claimed it. Then:
-1. Comment `Claimed by <agent> (<model>)`, and add `status: in progress`.
-2. If you stop without a PR, comment that you're releasing it, and remove the label.
-3. When you open a PR, switch the label to `status: in review`. The PR says
-   `Closes #N` only if it fully resolves the issue, else `Part of #N`.
-4. Don't start on an issue that someone else has claimed. Ask on the issue instead.
+The checks and how a project uses them are described in
+[tools/docs/README.md](tools/docs/README.md). Pages are in British English, in short plain
+sentences. A figure is given with its conditions. A version number in a table is generated
+from the published release, not typed.
+
+## The clean room
+
+This rule binds only people who write code for the SACD disc format or the DST decoder in
+sacd-spec or scarletbook-rs. They read sacd-spec and nothing else: not this repository, not
+the other project repositories, not other SACD software. The reason is the licence:
+scarletbook-rs is MIT OR Apache-2.0 and must not be derived from GPL code. Everyone else may
+read and use everything. The rules are in [docs/clean-room.md](docs/clean-room.md).
+
+## Issues
+
+Report a problem in the repository of the tool you were using. An issue that says what you
+ran, what you expected and what happened, with the log, gets the fastest answer.
 
 ## Security findings
 
-None of the above applies to a vulnerability. If you find one, in any of the projects, don't
-open an issue or a pull request for it, don't claim it in public and don't describe it in a
-commit message or a branch name. Open a draft advisory in the project's repository and follow
-[How a vulnerability is handled](SECURITY.md#how-a-vulnerability-is-handled).
+Do not open an issue or a pull request for a vulnerability. Report it privately:
+[SECURITY.md](SECURITY.md).
+
+<!-- docs-audit:begin -->
+## After the release: run the docs audit
+
+After the release: run the docs audit. Do it once the tag, the packages and the release notes are public, and before the release is announced.
+
+1. Run the `docs-audit` workflow from the Actions tab of the repository (Run workflow). It runs the docs lint, the link check with external URLs and the docs facts check, and fails if any of them does.
+2. Open the checklist it prints: every page that mentions a version, a command-line option or a platform, to compare with the release just published. Fix each mismatch in a docs-only change, or write down why it is right.
+3. Record the result in the release notes or the release checklist: the workflow run, and how many checklist items were fixed.
+
+Every project also runs this audit each month (the `docs-monthly` workflow in the DSD Toolbox repository), so a missed audit shows up within a month.
+<!-- docs-audit:end -->

@@ -4,97 +4,68 @@
 
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/dsd-toolbox/dsd-toolbox/badge)](https://scorecard.dev/viewer/?uri=github.com/dsd-toolbox/dsd-toolbox)
 
-> Contributing to sacd-spec or scarletbook-rs (the clean room)? Please work from sacd-spec only and don't read this repository: [how the clean room works](https://github.com/aclater/scarletbook-rs/blob/main/CLEANROOM.md).
-
-Open tools for reading Super Audio CD disc images and DSD audio: a specification written from
-scratch, a Rust library built from it, and the tools that use it. This
-repository is the map of how they fit together; it holds no code.
-
-## Projects
-
-The toolbox is written in Rust. They are built for speed, and measured: on a 2011 dual-core 32-bit Atom D2700 NAS, sacdfs plays
-stereo discs, and multichannel DST was too slow there until the decoder got about 1.7 times
-faster (not yet measured again on that NAS); the conversion libraries publish their speed, in
-times real time, with the commands to reproduce it.
-
-|  | Project | What | Latest |
-|---|---|---|---|
-| <img src="https://raw.githubusercontent.com/dsd-toolbox/sacdfs/main/docs/assets/icon-64.png" alt="" width="32"> | [sacdfs](https://github.com/dsd-toolbox/sacdfs) | Plays SACD images as DSF and WAV tracks in any player, without extracting them (Linux, NAS, Windows, macOS). Optional DSD128 and DSD256 view since 0.10.0 (Linux x86-64, stereo, DSF). | <!-- facts:release repo=dsd-toolbox/sacdfs fmt="[{version}]({url})" -->[0.11.0](https://github.com/dsd-toolbox/sacdfs/releases/tag/v0.11.0)<!-- /facts --> |
-|  | [dsdbox](https://github.com/dsd-toolbox/dsdbox) | The family's app: copy SACD discs (ISO or PS3), convert DSD, and tag with MusicBrainz, from a desktop window (Tauri), a terminal UI or the command line. In development | <!-- facts:release repo=dsd-toolbox/dsdbox fmt="[{version}]({url})" empty="not yet released" -->not yet released<!-- /facts --> |
-| <img src="https://raw.githubusercontent.com/dsd-toolbox/pysacd/master/docs/assets/icon-64.png" alt="" width="32"> | [pysacd](https://github.com/dsd-toolbox/pysacd) | Extracts and converts SACD images to DSF, DSDIFF, FLAC or WAV, from the command line or Python | <!-- facts:release repo=dsd-toolbox/pysacd fmt="[{version}]({url})" -->[0.6.0](https://github.com/dsd-toolbox/pysacd/releases/tag/v0.6.0)<!-- /facts --> |
-| <img src="https://raw.githubusercontent.com/dsd-toolbox/audioproof/main/docs/assets/icon-64.png" alt="" width="32"> | [audioproof](https://github.com/dsd-toolbox/audioproof) | Checks the audio quality of DSD and PCM converters in continuous integration: a Rust library and command line tool. Called dsd-measure until December 2026 | <!-- facts:release repo=dsd-toolbox/audioproof fmt="[{version}]({url})" -->[0.2.1](https://github.com/dsd-toolbox/audioproof/releases/tag/v0.2.1)<!-- /facts --> |
-| <img src="https://raw.githubusercontent.com/dsd-toolbox/dsd2pcm-rs/main/docs/assets/icon-64.png" alt="" width="32"> | [dsd2pcm‑rs](https://github.com/dsd-toolbox/dsd2pcm-rs) | Rust and C library and CLI: DSD to PCM, and DSF, DFF and WAV files | <!-- facts:release repo=dsd-toolbox/dsd2pcm-rs fmt="[{version}]({url})" -->[0.2.1](https://github.com/dsd-toolbox/dsd2pcm-rs/releases/tag/v0.2.1)<!-- /facts --> |
-| <img src="https://raw.githubusercontent.com/dsd-toolbox/dsd-upsample-rs/main/docs/assets/icon-64.png" alt="" width="32"> | [dsd‑upsample‑rs](https://github.com/dsd-toolbox/dsd-upsample-rs) | Converts DSF, DFF, WAV and FLAC files to DSD128 or DSD256, and PCM to DSD64, with output designed to be byte-identical across platforms and thread counts within a release (Linux x86_64 library and CLI; other systems follow) | <!-- facts:release repo=dsd-toolbox/dsd-upsample-rs fmt="[{version}]({url})" empty="not yet released" -->[0.2.0](https://github.com/dsd-toolbox/dsd-upsample-rs/releases/tag/v0.2.0)<!-- /facts --> |
-|  | [dsdAmp](https://github.com/dsd-toolbox/dsdAmp) | A cross-platform DSD player: bit-perfect native DSD up to DSD1024 and live conversion, with a Winamp-style skinned GUI and a terminal UI. In development | <!-- facts:release repo=dsd-toolbox/dsdAmp fmt="[{version}]({url})" empty="not yet released" -->not yet released<!-- /facts --> |
-
-### Parked or archived
-
-These projects are not being worked on. Their repositories stay public and read-only (archived).
-
-- [beets-pysacd](https://github.com/dsd-toolbox/beets-pysacd): imports SACD images into a beets library (archived)
-- [dsdup-gst](https://github.com/dsd-toolbox/dsdup-gst): GStreamer plug-in for dsd-upsample (archived)
-- [ffmpeg-dsf](https://github.com/dsd-toolbox/ffmpeg-dsf): FFmpeg patches for DSD upconversion (dropped, archived)
-- [dsdup-recipes](https://github.com/dsd-toolbox/dsdup-recipes): the foobar2000 plug-in and the macOS install recipes (archived)
-
-### Clean room
-
-sacd-spec and scarletbook-rs are DSD Toolbox projects inside the clean-room wall; their contributors read only sacd-spec. They live under the aclater account by design: the wall keeps them apart from the other repositories.
-
-|  | Project | What | Latest |
-|---|---|---|---|
-| <img src="https://raw.githubusercontent.com/dsd-toolbox/dsd-toolbox/main/docs/assets/projects/scarletbook-rs-64.png" alt="" width="32"> | [scarletbook‑rs](https://github.com/aclater/scarletbook-rs) | Rust and C library that reads SACD images and decodes DST | <!-- facts:release repo=aclater/scarletbook-rs fmt="[{version}]({url})" -->[1.3.4](https://github.com/aclater/scarletbook-rs/releases/tag/v1.3.4)<!-- /facts --> |
-| <img src="https://raw.githubusercontent.com/dsd-toolbox/dsd-toolbox/main/docs/assets/projects/sacd-spec-64.png" alt="" width="32"> | [sacd‑spec](https://github.com/aclater/sacd-spec) | Specification of the SACD disc format, with a test corpus | <!-- facts:release repo=aclater/sacd-spec fmt="[{version}]({url})" empty="none: cite the commit" -->none: cite the commit<!-- /facts --> |
+Free tools to play Super Audio CD images (ISO files) and to convert DSD audio. This page tells
+you which one to use.
 
 ## Quick start
 
-Which project do you need?
+**To play your SACD images you need one tool: [sacdfs](https://github.com/dsd-toolbox/sacdfs#quick-start).**
+It runs on a NAS, on Linux, on Windows and on macOS. It shows each ISO file as a folder of
+tracks, and your player plays them. The ISO files are not changed. The sacdfs page lists the
+NAS systems and has the steps for each.
 
-- **Copy a disc or convert DSD**: [dsdbox](https://github.com/dsd-toolbox/dsdbox), the family's app
-  (desktop window, terminal UI and command line). It has no release yet.
-- **Play your SACD images** without extracting them:
-  [sacdfs](https://github.com/dsd-toolbox/sacdfs#quick-start). It runs on Linux, including NAS
-  systems; Windows 10 and 11, x64, as a read-only drive letter with WinFsp; and macOS 11 or
-  later, Apple Silicon and Intel. Any other system can play the discs over SMB or NFS from a
-  NAS or Linux computer that runs sacdfs.
-- **Extract or convert images**, from the command line or Python:
-  [pysacd](https://github.com/dsd-toolbox/pysacd#quick-start). It needs Python 3.10
-  or later and has wheels for Linux (x86_64 and aarch64), macOS (Intel and Apple Silicon) and
-  Windows x64.
-- **Check a converter's audio quality** (DSD to PCM, PCM to DSD, or DSD to DSD) in your CI or on
-  the command line: [audioproof](https://github.com/dsd-toolbox/audioproof#quick-start). There are programs for Linux
-  (x86-64 and ARM) and Windows x64; on macOS it builds from source with Rust.
-- **Upconvert to DSD128 or DSD256** as files:
-  [dsd-upsample-rs](https://github.com/dsd-toolbox/dsd-upsample-rs#quick-start). The first release
-  is the Linux x86_64 library and command line, installed with Cargo or from a release archive.
-  Windows and macOS follow in a later release.
-- **Play DSD**, natively or converted live: [dsdAmp](https://github.com/dsd-toolbox/dsdAmp). It is in
-  development and has no release yet.
-- **Build your own software**: the Rust library [scarletbook-rs](https://github.com/aclater/scarletbook-rs)
-  for SACD images, [dsd2pcm-rs](https://github.com/dsd-toolbox/dsd2pcm-rs#quick-start) for DSD to PCM
-  and DSF/DFF/WAV files, or [sacd-spec](https://github.com/aclater/sacd-spec#quick-start) to
-  write or test a reader of your own.
+The words: an **ISO file** is a copy of a whole disc in one file. **DSD** is the kind of audio
+on an SACD. **DSD64** is the normal SACD rate; DSD128 is twice as fast, DSD256 four times. **DSF** is a file format for DSD. **PCM** is the kind of
+audio on a CD; **WAV** and **FLAC** are file formats for it. A **DAC** turns
+digital audio into sound.
+
+| You want to | Do this |
+|---|---|
+| Play the discs on a player or DAC that plays DSD | sacdfs shows every track as a DSF file. Play those |
+| Play the discs on a player that cannot play DSD | sacdfs also shows every track as a WAV file. Play those |
+| Get DSD128, DSD256 or DSD512 while you play | Start sacdfs with `--upsample dsd256` ([how](https://github.com/dsd-toolbox/sacdfs/blob/main/docs/user-guide.md#listening-in-dsd128-dsd256-and-dsd512---upsample)). Check that your DAC supports the rate |
+| Keep single tracks as files | Copy them out of the folder that sacdfs shows |
+| Turn DSF files into WAV files | [dsd2pcm](https://github.com/dsd-toolbox/dsd2pcm-rs#quick-start), one command for each file |
+| Turn DSF, WAV or FLAC files into DSD128 up to DSD1024 files | [dsd-upsample](https://github.com/dsd-toolbox/dsd-upsample-rs#quick-start), one command for a file or a folder |
+
+
+You do not need to install the other tools to use sacdfs. The tools under "For developers"
+below are not for listening.
+
+## Projects
+
+For listeners:
+
+| Project | What it does | Latest |
+|---|---|---|
+| [sacdfs](https://github.com/dsd-toolbox/sacdfs) | Shows SACD images as folders of DSF and WAV tracks that any player reads. Nothing is extracted. Runs on a NAS, Linux, Windows and macOS | <!-- facts:release repo=dsd-toolbox/sacdfs fmt="[{version}]({url})" -->[0.12.0](https://github.com/dsd-toolbox/sacdfs/releases/tag/v0.12.0)<!-- /facts --> |
+| [dsd2pcm-rs](https://github.com/dsd-toolbox/dsd2pcm-rs) | Converts DSD files (DSF, DFF) to PCM. A command line tool, a Rust library and a C library | <!-- facts:release repo=dsd-toolbox/dsd2pcm-rs fmt="[{version}]({url})" -->[0.3.2](https://github.com/dsd-toolbox/dsd2pcm-rs/releases/tag/v0.3.2)<!-- /facts --> |
+| [dsd-upsample-rs](https://github.com/dsd-toolbox/dsd-upsample-rs) | Converts DSD and PCM files to DSD128, DSD256, DSD512 or DSD1024. A command line tool, a Rust library and a C library | <!-- facts:release repo=dsd-toolbox/dsd-upsample-rs fmt="[{version}]({url})" empty="not yet released" -->[0.3.0](https://github.com/dsd-toolbox/dsd-upsample-rs/releases/tag/v0.3.0)<!-- /facts --> |
+| [dsdbox](https://github.com/dsd-toolbox/dsdbox) | In development, no release yet. It will copy SACD discs, convert DSD and tag the files | <!-- facts:release repo=dsd-toolbox/dsdbox fmt="[{version}]({url})" empty="not yet released" -->not yet released<!-- /facts --> |
+
+For developers:
+
+| Project | What it does | Latest |
+|---|---|---|
+| [scarletbook-rs](https://github.com/dsd-toolbox/scarletbook-rs) | Reads SACD images and decodes DST. A Rust library and a C library, written only from sacd-spec | <!-- facts:release repo=dsd-toolbox/scarletbook-rs fmt="[{version}]({url})" -->[1.4.0](https://github.com/dsd-toolbox/scarletbook-rs/releases/tag/v1.4.0)<!-- /facts --> |
+| [audioproof](https://github.com/dsd-toolbox/audioproof) | Checks the audio quality of DSD and PCM converters in continuous integration. A Rust library and a command line tool for developers. | <!-- facts:release repo=dsd-toolbox/audioproof fmt="[{version}]({url})" -->[0.2.1](https://github.com/dsd-toolbox/audioproof/releases/tag/v0.2.1)<!-- /facts --> |
+| [sacd-spec](https://github.com/dsd-toolbox/sacd-spec) | A specification of the SACD disc format, with test images | <!-- facts:release repo=dsd-toolbox/sacd-spec fmt="[{version}]({url})" empty="no releases" -->none: cite the commit<!-- /facts --> |
+| [pysacd](https://github.com/dsd-toolbox/pysacd) | Extracts SACD images to files, from Python. In maintenance: fixes only. dsdbox will replace it | <!-- facts:release repo=dsd-toolbox/pysacd fmt="[{version}]({url})" -->[0.6.0](https://github.com/dsd-toolbox/pysacd/releases/tag/v0.6.0)<!-- /facts --> |
+
+The [developer guide](docs/developer-guide.md) shows which library to use for which task, with
+an example. scarletbook-rs is built only from sacd-spec; if you want to contribute to one of
+those two, read [clean room](docs/clean-room.md) before anything else here.
 
 ## Documentation
 
-- [Documentation index](docs/README.md): every document in this repository
-- [API guide](docs/api-guide.md): use the libraries from your own code, with runnable examples
-- [Key bindings](docs/keybindings.md): shared keyboard shortcuts for dsdbox and dsdamp
-- [Clean room](docs/clean-room.md): how sacd-spec and scarletbook-rs are kept independent
-- [Decisions](DECISIONS.md): the major decisions and why they were made
-- [Releases](RELEASES.md): what each minor version line brought, per project
-- [Quality](QUALITY.md): how each project is tested and how its releases can be checked
-- [CI/CD](docs/ci-cd.md): how changes are reviewed and releases are built, signed and published
-- [Security](SECURITY.md): how to report a vulnerability in any of the projects (privately,
-  never in a public issue)
-- [Documentation tooling](docs/docs-tooling.md): the shared checks that keep every project's documentation to one standard
+- [Developer guide](docs/developer-guide.md)
+- [Quality](QUALITY.md): what the projects check, and how to check a download
+- [Security](SECURITY.md): how to report a vulnerability
 - [Contributing](CONTRIBUTING.md)
-- [Board](https://github.com/users/aclater/projects/1): open issues and pull requests of the
-  projects in one view
+- [Documentation index](docs/README.md)
 
 ## Licence and credits
 
-This repository holds documentation only.
-
-Text and data: [CC BY 4.0](LICENSE). Reuse freely with attribution: "DSD Toolbox,
-https://github.com/dsd-toolbox". Code: none here; each project has its own licence, listed in
-[Projects](#projects), and credits its upstreams in its own README.
+This repository holds documentation only. Text and data: [CC BY 4.0](LICENSE). Reuse it with
+the credit "DSD Toolbox, https://github.com/dsd-toolbox". The libraries dsd2pcm, dsd-upsample, scarletbook and audioproof are MIT OR Apache-2.0. sacdfs
+is GPL-3.0-or-later. Each project's README has its licence and credits.

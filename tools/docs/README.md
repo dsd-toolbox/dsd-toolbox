@@ -4,6 +4,15 @@
 
 The docs tools keep a project's documentation true. The two described first are: `docs_facts.py` generates and checks the facts that change with each release, and `docs_run.py` runs the documented commands against the published release. Python standard library only; each has a reusable GitHub workflow and a command line for local CI.
 
+## The tools
+
+| Tool | What it checks | Workflow |
+|---|---|---|
+| `docs_links.py` | Every link in every Markdown file: relative links, `#anchors`, links into the repository itself, and (weekly) every external URL | `docs-links.yml` |
+| `docs_lint.py` | Page shape, README shape and badges, repository files (including `CITATION.cff`, and `NOTICE` for Apache-2.0 code), a README licence section that names the documentation licence (CC BY 4.0) apart from the code licence, CHANGELOG format, British spelling, terminology, no emoji, no placeholders, no links to the old owner, no private details, the release step | `docs-lint.yml` |
+| `docs_touched.py` | A change to code, options or behaviour files also changes the README, `docs/` or CHANGELOG, or says `Docs: none needed — <reason>` | `docs-touched.yml` |
+| `docs_audit.py` | After a release: the checklist of versions, options and platforms to compare. Monthly: lint, links and facts for every project | `docs-audit.yml`, `docs-monthly.yml` |
+
 ## docs-facts: facts that must not drift
 
 A fact is a marked region in Markdown. In prose, tables and around fenced blocks:
@@ -94,7 +103,7 @@ packages = ["gcc", "make"]
 Run blocks as a user, not root: pass `--unprivileged` or set `[run] unprivileged = true` (podman engine, off by default so repos pinned to v2 behave as before). The container then uses `--userns=keep-id:uid=1000,gid=1000`, so the work folder is writable by the blocks and removable by the host user.
 
 - **Groups without `packages=` or `setup=`** run entirely as that user with no capabilities. This is tested on rootless podman 6.2.0 (the blocks run as uid 1000 and write their home; a setuid binary does not escalate; nothing is left behind). It has not been tried on other podman versions or under rootful podman.
-- **Groups with `packages=` or `setup=` do not work yet.** The design is that the container starts as root only for the allowlisted install step, then each block runs through `setpriv` with no capabilities. In a lab run on rootless podman 6.2.0 the `setpriv` step failed (`Operation not permitted`), so such a group fails; it fails closed (no block runs), and an image without `setpriv` fails the same way. Do not turn `--unprivileged` on for these groups until the next release fixes it.
+- **Groups with `packages=` or `setup=` do not work yet.** The design is that the container starts as root only for the allowlisted install step, then each block runs through `setpriv` with no capabilities. In a run on rootless podman 6.2.0 the `setpriv` step failed (`Operation not permitted`), so such a group fails; it fails closed (no block runs), and an image without `setpriv` fails the same way. Do not turn `--unprivileged` on for these groups until the next release fixes it.
 
 `fixtures=tools/make-fixtures.sh` on a block runs that script from the checkout copy (so the group needs `checkout=1` or `[run] checkout = true`) after the install step and before the blocks, in the same working folder. With `--unprivileged` it is meant to run without the install step's privileges, which has the same limit as above. The path must be plain: no `..`, no leading `/` or `-`. If the script fails, no block of the group runs and each reports "fixtures ... failed" with the last log line.
 
@@ -166,8 +175,6 @@ Every docs job in the shared workflows has `timeout-minutes` (10; 30 for externa
 
 ## See also
 
-- [Continuous integration and release process](../../docs/ci-cd.md)
 - [Quality and how to check it](../../QUALITY.md)
-- [Releases by major version](../../RELEASES.md)
 
 Part of the [DSD Toolbox](https://github.com/dsd-toolbox/dsd-toolbox).
