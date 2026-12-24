@@ -8,7 +8,7 @@
 #     with:
 #       tools_ref: SHA
 #
-# Settings live in .docs.toml in the calling repository (docs/docs-tooling.md).
+# Settings live in .docs.toml in the calling repository (tools/docs/README.md).
 
 name: docs-lint
 

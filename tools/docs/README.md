@@ -4,6 +4,15 @@
 
 The docs tools keep a project's documentation true. The two described first are: `docs_facts.py` generates and checks the facts that change with each release, and `docs_run.py` runs the documented commands against the published release. Python standard library only; each has a reusable GitHub workflow and a command line for local CI.
 
+## The tools
+
+| Tool | What it checks | Workflow |
+|---|---|---|
+| `docs_links.py` | Every link in every Markdown file: relative links, `#anchors`, links into the repository itself, and (weekly) every external URL | `docs-links.yml` |
+| `docs_lint.py` | Page shape, README shape and badges, repository files (including `CITATION.cff`, and `NOTICE` for Apache-2.0 code), a README licence section that names the documentation licence (CC BY 4.0) apart from the code licence, CHANGELOG format, British spelling, terminology, no emoji, no placeholders, no links to the old owner, no private details, the release step | `docs-lint.yml` |
+| `docs_touched.py` | A change to code, options or behaviour files also changes the README, `docs/` or CHANGELOG, or says `Docs: none needed — <reason>` | `docs-touched.yml` |
+| `docs_audit.py` | After a release: the checklist of versions, options and platforms to compare. Monthly: lint, links and facts for every project | `docs-audit.yml`, `docs-monthly.yml` |
+
 ## docs-facts: facts that must not drift
 
 A fact is a marked region in Markdown. In prose, tables and around fenced blocks:
@@ -166,8 +175,6 @@ Every docs job in the shared workflows has `timeout-minutes` (10; 30 for externa
 
 ## See also
 
-- [Continuous integration and release process](../../docs/ci-cd.md)
 - [Quality and how to check it](../../QUALITY.md)
-- [Releases by major version](../../RELEASES.md)
 
 Part of the [DSD Toolbox](https://github.com/dsd-toolbox/dsd-toolbox).
