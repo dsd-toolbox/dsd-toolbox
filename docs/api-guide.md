@@ -383,7 +383,7 @@ tar xzf audioproof-*-x86_64-unknown-linux-gnu.tar.gz
 install -Dm755 audioproof-*-x86_64-unknown-linux-gnu/audioproof ~/.local/bin/audioproof
 ```
 
-The reference pages are the [command line options and suite file](https://github.com/dsd-toolbox/audioproof/blob/main/docs/options.md), the [library interface](https://github.com/dsd-toolbox/audioproof/blob/main/crates/audioproof/API.md) and [what the figures can and cannot show](https://github.com/dsd-toolbox/audioproof/blob/main/docs/methodology-limits.md).
+The reference pages are the [command line options and suite file](https://github.com/dsd-toolbox/audioproof/blob/v0.2.1/docs/options.md), the [library interface](https://github.com/dsd-toolbox/audioproof/blob/v0.2.1/crates/audioproof/API.md) and [what the figures can and cannot show](https://github.com/dsd-toolbox/audioproof/blob/v0.2.1/docs/methodology-limits.md).
 
 ### Example: measure a command-line converter
 
@@ -413,7 +413,7 @@ audioproof run suite.toml && echo "dsd2pcm: measured"
 
 What you get, in `report/dsd2pcm/`: `results.json` with every figure, and `plots/`.
 
-**Reading `results.json`.** Its top-level keys are `run` (the conditions: profile, rates, tests), `metrics`, `not_run` (tests without a figure, with the reason), `not_applicable`, `errors` (tests that failed) and `notes`. `metrics` starts with `analysis_version`, `device_class` and `dsd_rate`, then holds one object per test, for example `tone_0dbsacd.sinad_db` and `dynamic_range.dr_a_db`:
+**Reading `results.json`.** Its top-level keys are `run` (the conditions: profile, rates, tests), `metrics`, `not_run` (tests without a figure, with the reason), `not_applicable`, `errors` (tests that failed) and `notes`. `metrics` starts with `analysis_version`, `device_class` and `dsd_rate`, then holds one object per test, for example `tone_0dbsacd.sinad_db` and `dynamic_range.dr_a_db`. Do not use the ringing, group delay and filter corners of a DSD to PCM converter (`impulse`, `group_delay_us`, `filter_summary`) from 0.2.1: they can be noise of the test signal, also where a number stands.
 
 <!-- docs-run: expect="^analysis version 4" -->
 ```sh
@@ -428,7 +428,7 @@ print("failed tests:", r["errors"])
 EOF
 ```
 
-**Exit status.** 0: everything that was asked for was measured. 1: a test failed, nothing was measured, or the suite file has a mistake; a test you named with `--only` and that could not run counts as failed. 2: a wrong option on the command line. `audioproof gate OLD NEW` compares two results of the same suite and exits 1 when a figure of `NEW` is worse than `OLD` beyond its repeatability, or missing. That turns a measurement into a regression test.
+**Exit status.** 0: everything that was asked for was measured. 1: a test failed, nothing was measured, or the suite file has a mistake; a test you named with `--only` and that could not run counts as failed. 2: a wrong option on the command line, or a suite file that is not there. `audioproof gate OLD NEW` compares two results of the same suite and exits 1 when a figure of `NEW` is worse than `OLD` beyond its repeatability, or missing. That turns a measurement into a regression test.
 
 **Threads and cancellation.** Up to four tests run at a time (`--jobs N`; the figures do not depend on it). `--timeout SECONDS` is the longest time a converter may take for one file. `--json` prints the progress as one JSON object per line on standard error.
 
@@ -516,7 +516,7 @@ cargo run -q --bin pipeline
 ls -l pipeline256.dsf
 ```
 
-Step 4 measures dsd-upsample as a class B device, a PCM to DSD modulator at DSD256. The `{input}` file is a WAV that audioproof makes and `{output}` the DSF the tool writes. dsd-upsample leaves headroom and writes PCM 12.02 dB lower. Every figure refers to the level of the input, so that changes none; `gain_db` declares it, and `gain_error_db` in the result shows what is left:
+Step 4 measures dsd-upsample as a class B device, a PCM to DSD modulator at DSD256. The `{input}` file is a WAV that audioproof makes and `{output}` the DSF the tool writes. dsd-upsample leaves headroom and writes its output 12.02 dB lower. Every figure refers to the level of the input, so that changes none; `gain_db` declares it, and `gain_error_db` in the result shows what is left:
 
 <!-- docs-run: timeout=1500 expect="^dsd-upsample: measured" -->
 ```sh
