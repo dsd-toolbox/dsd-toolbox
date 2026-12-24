@@ -47,9 +47,9 @@ For developers:
 
 | Project | What it does | Latest |
 |---|---|---|
-| [scarletbook-rs](https://github.com/dsd-toolbox/scarletbook-rs) | Reads SACD images and decodes DST. A Rust library and a C library, written only from sacd-spec | <!-- facts:release repo=dsd-toolbox/scarletbook-rs fmt="[{version}]({url})" -->[1.4.0](https://github.com/dsd-toolbox/scarletbook-rs/releases/tag/v1.4.0)<!-- /facts --> |
+| [scarletbook-rs](https://github.com/dsd-toolbox/scarletbook-rs) | Reads SACD images and decodes DST. A Rust library and a C library, written only from sacd-spec | <!-- facts:release repo=dsd-toolbox/scarletbook-rs fmt="[{version}]({url})" -->[1.5.0](https://github.com/dsd-toolbox/scarletbook-rs/releases/tag/v1.5.0)<!-- /facts --> |
 | [audioproof](https://github.com/dsd-toolbox/audioproof) | Checks the audio quality of DSD and PCM converters in continuous integration. A Rust library and a command line tool for developers. | <!-- facts:release repo=dsd-toolbox/audioproof fmt="[{version}]({url})" -->[0.2.1](https://github.com/dsd-toolbox/audioproof/releases/tag/v0.2.1)<!-- /facts --> |
-| [sacd-spec](https://github.com/dsd-toolbox/sacd-spec) | A specification of the SACD disc format, with test images | <!-- facts:release repo=dsd-toolbox/sacd-spec fmt="[{version}]({url})" empty="no releases" -->none: cite the commit<!-- /facts --> |
+| [sacd-spec](https://github.com/dsd-toolbox/sacd-spec) | A specification of the SACD disc format, with test images | <!-- facts:release repo=dsd-toolbox/sacd-spec fmt="[{version}]({url})" empty="no releases" -->no releases<!-- /facts --> |
 | [pysacd](https://github.com/dsd-toolbox/pysacd) | Extracts SACD images to files, from Python. In maintenance: fixes only. dsdbox will replace it | <!-- facts:release repo=dsd-toolbox/pysacd fmt="[{version}]({url})" -->[0.6.0](https://github.com/dsd-toolbox/pysacd/releases/tag/v0.6.0)<!-- /facts --> |
 
 The [developer guide](docs/developer-guide.md) shows which library to use for which task, with

@@ -4,7 +4,7 @@ This repository holds the overview pages of the DSD Toolbox and the shared docum
 checks. Code lives in the project repositories. Each says how to build and test it:
 [sacdfs](https://github.com/dsd-toolbox/sacdfs/blob/main/CONTRIBUTING.md),
 [dsd2pcm-rs](https://github.com/dsd-toolbox/dsd2pcm-rs/blob/main/CONTRIBUTING.md),
-[dsd-upsample-rs](https://github.com/dsd-toolbox/dsd-upsample-rs/blob/main/CONTRIBUTING.md),
+[dsd-upsample-rs](https://github.com/dsd-toolbox/dsd-upsample-rs#readme),
 [audioproof](https://github.com/dsd-toolbox/audioproof/blob/main/CONTRIBUTING.md).
 
 ## Changes to this repository

@@ -49,7 +49,7 @@ curl -fsSLo album.iso https://github.com/dsd-toolbox/sacdfs/raw/main/tests/corpu
 cargo new -q guide
 cd guide
 # facts:release source=crates name=scarletbook fmt="cargo add -q scarletbook@={version}"
-cargo add -q scarletbook@=1.4.0
+cargo add -q scarletbook@=1.5.0
 # /facts
 # facts:release source=crates name=dsd2pcm fmt="cargo add -q dsd2pcm@={version}"
 cargo add -q dsd2pcm@=0.3.2
@@ -140,7 +140,7 @@ Reference: [docs.rs/scarletbook](https://docs.rs/scarletbook) and the project's
 
 Reference: [docs.rs/dsd2pcm](https://docs.rs/dsd2pcm), the
 [C interface](https://github.com/dsd-toolbox/dsd2pcm-rs/blob/main/docs/c-api.md) and the
-[measured quality](https://github.com/dsd-toolbox/dsd2pcm-rs/blob/main/docs/quality.md).
+[measured quality](https://github.com/dsd-toolbox/dsd2pcm-rs/blob/main/docs/quality/README.md).
 
 ## dsd-upsample: to higher DSD rates
 
