@@ -2,9 +2,9 @@
 
 # Developer guide
 
-Which library to use for which task, the entry point of each, and one example that takes a
-track from a disc image to PCM and to DSD256. The examples compile against the released
-crates. Each project's own pages have the full reference; this page does not repeat them.
+This page shows which library to use for each task and where to start in each. It has one
+example: a track from a disc image to PCM and to DSD256. Each project's own pages have the full
+reference.
 
 ## Terms
 
@@ -14,7 +14,7 @@ crates. Each project's own pages have the full reference; this page does not rep
 - **DSF** and **DFF** are the two common DSD file formats.
 - A **disc image** (`.iso`) holds a whole SACD: a table of contents, a stereo area, a
   multichannel area or both, and the tracks of each. A disc can store its audio compressed
-  with **DST**, which is lossless.
+  with **DST** (Direct Stream Transfer), a lossless compression.
 
 ## The libraries
 
@@ -23,21 +23,25 @@ crates. Each project's own pages have the full reference; this page does not rep
 | [scarletbook](https://github.com/dsd-toolbox/scarletbook-rs#readme) | Read an SACD image: table of contents, text, tracks, DST decoding, DSF and DFF layout | Rust, C | `cargo add scarletbook` | MIT OR Apache-2.0 |
 | [dsd2pcm](https://github.com/dsd-toolbox/dsd2pcm-rs#readme) | DSD64, DSD128 or DSD256 to 24-bit PCM; read and write DSF, DFF and WAV | Rust, C | `cargo add dsd2pcm` | MIT OR Apache-2.0 |
 | [dsd-upsample](https://github.com/dsd-toolbox/dsd-upsample-rs#readme) | PCM or DSD to DSD64 up to DSD1024, as files or block by block for a player | Rust, C | `cargo add dsd-upsample` | MIT OR Apache-2.0 |
-| [audioproof](https://github.com/dsd-toolbox/audioproof#readme) | Measure a converter and fail a CI job when it gets worse | Rust, command line | release archive | MIT OR Apache-2.0 |
+| [audioproof](https://github.com/dsd-toolbox/audioproof#readme) | Measure a converter and fail a CI job when it gets worse | Rust, command line | [release archive](https://github.com/dsd-toolbox/audioproof/releases/latest) | MIT OR Apache-2.0 |
 
 [sacdfs](https://github.com/dsd-toolbox/sacdfs#readme) is a program, not a library
 (GPL-3.0-or-later). Its interface is a folder of files, so any program that reads files can
 use it.
 
-All three conversion libraries are deterministic: the same version, input and settings give
-the same bytes on every processor and with any number of threads. The bytes can change from
-one release to the next when the measured quality improves. If you cache converted audio,
-make the library version part of the cache key.
+The crate names are `scarletbook`, `dsd2pcm` and `dsd-upsample`; the repositories carry `-rs`
+in their names. dsd2pcm and dsd-upsample each also have a command line program, in the crates
+`dsd2pcm-cli` and `dsd-upsample-cli` and in the release archives.
+
+The output is deterministic: the same version, input and settings always give the same bytes,
+on every processor and with any number of threads. The bytes can change from one release to
+the next. If you cache converted audio, make the library version part of the cache key.
 
 ## Example: from an image to PCM and DSD256
 
-You need Rust 1.85 or later. The example uses a small test image from the sacd-spec test
-set (public domain, a test signal, no music). Use your own image if you like.
+You need Rust 1.85 or later ([rustup.rs](https://rustup.rs) installs it). The example uses a
+small test image from the sacd-spec test set (public domain, a test signal, no music). Use
+your own image if you like. The versions are pinned to those the example was compiled with.
 
 <!-- docs-run: timeout=1500 expect="^dsd256: 11289600 Hz" -->
 ```sh
@@ -94,7 +98,19 @@ cargo run -q
 *You should see* the album title, one line per track, then `pcm: 176400 Hz` and
 `dsd256: 11289600 Hz`.
 
-<!-- TODO-RELEASE: dsd-upsample 0.4.0 is not on crates.io yet; the example was compiled with scarletbook 1.4.0, dsd2pcm 0.3.1 and dsd-upsample 0.2.0 on 24 Dec 2026. Compile again with 0.4.0 and refresh the three generated lines. -->
+To adapt the example:
+
+- **Areas.** `toc.areas` lists the areas of the disc: stereo, multichannel or both. The
+  example takes the first. `slot` is the handle that the other calls take.
+- **Tracks** are numbered from 1, as on the disc.
+- **Frames.** An SACD frame is 1/75 of a second.
+- **Memory.** The example reads the whole track into memory, which is fine for a test. For
+  real tracks, call `read_at` in a loop with a buffer of fixed size.
+- **PCM rates** are 88.2, 176.4 and 352.8 kHz (`PcmRate`). The output is 24-bit.
+- **Headroom.** dsd-upsample makes its output 6 dB quieter by default, so that it never has
+  to limit a legal DSD signal.
+
+<!-- TODO-RELEASE: the example was compiled on 2026-12-24 with scarletbook 1.4.0, dsd2pcm 0.3.1 and dsd-upsample 0.2.0, the newest on crates.io that day. When dsd-upsample 0.4.0 is on crates.io: compile again, refresh the three generated lines. -->
 
 ## scarletbook: read an image
 
@@ -125,12 +141,12 @@ Reference: [docs.rs/scarletbook](https://docs.rs/scarletbook) and the project's
 
 Reference: [docs.rs/dsd2pcm](https://docs.rs/dsd2pcm), the
 [C interface](https://github.com/dsd-toolbox/dsd2pcm-rs/blob/main/docs/c-api.md) and the
-[measured quality](https://github.com/dsd-toolbox/dsd2pcm-rs#readme).
+[measured quality](https://github.com/dsd-toolbox/dsd2pcm-rs/blob/main/docs/quality.md).
 
 ## dsd-upsample: to higher DSD rates
 
-- Start with `Options::new(Output::Dsd { mult })` and `convert_file`. `mult` is 128, 256, 512
-  or 1024, and 64 for PCM input.
+- Start with `Options::new(Output::Dsd { mult })` and `convert_file`.
+- `mult` can be 128, 256, 512 or 1024. For PCM input it can also be 64.
 - `Stream` converts block by block for a player and gives the same bytes as a file
   conversion. Whether it keeps up with playback depends on the rate and the processor.
 - The output is 6 dB quieter than the input by default, so that the converter never has to
@@ -144,7 +160,7 @@ Reference: [docs.rs/dsd-upsample](https://docs.rs/dsd-upsample) and the project'
 
 audioproof makes test signals, runs your converter on them and measures the result. A
 converter is any command that reads `{input}` and writes `{output}`. This suite file
-measures the dsd2pcm command line:
+measures the dsd2pcm command line (`cargo install dsd2pcm-cli` installs it):
 
 ```toml
 [suite]
@@ -183,6 +199,6 @@ sacdfs [user guide](https://github.com/dsd-toolbox/sacdfs/blob/main/docs/user-gu
 
 ## See also
 
-- [Quality](../QUALITY.md): how to check a download, and where each project's measurements are
+- [Quality](../QUALITY.md): how to check a download, and where the measurements of each project are
 - [Clean room](clean-room.md)
 - [Contributing](../CONTRIBUTING.md)

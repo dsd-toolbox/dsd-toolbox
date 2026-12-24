@@ -1,8 +1,11 @@
 # Contributing
 
 This repository holds the overview pages of the DSD Toolbox and the shared documentation
-checks. Code lives in the project repositories; each has its own `CONTRIBUTING.md` with how
-to build and test it.
+checks. Code lives in the project repositories. Each says how to build and test it:
+[sacdfs](https://github.com/dsd-toolbox/sacdfs/blob/main/CONTRIBUTING.md),
+[dsd2pcm-rs](https://github.com/dsd-toolbox/dsd2pcm-rs/blob/main/CONTRIBUTING.md),
+[dsd-upsample-rs](https://github.com/dsd-toolbox/dsd-upsample-rs/blob/main/CONTRIBUTING.md),
+[audioproof](https://github.com/dsd-toolbox/audioproof/blob/main/CONTRIBUTING.md).
 
 ## Changes to this repository
 
@@ -22,10 +25,11 @@ from the published release, not typed.
 
 ## The clean room
 
-sacd-spec and scarletbook-rs are written without reading other SACD software. If you
-contribute to one of them, do not read the other repositories of this organisation, this one
-included. If you have read them, do not contribute SACD format or DST code to scarletbook-rs.
-The rules are in [docs/clean-room.md](docs/clean-room.md).
+This rule binds only people who write code for the SACD disc format or the DST decoder in
+sacd-spec or scarletbook-rs. They read sacd-spec and nothing else: not this repository, not
+the other project repositories, not other SACD software. The reason is the licence:
+scarletbook-rs is MIT OR Apache-2.0 and must not be derived from GPL code. Everyone else may
+read and use everything. The rules are in [docs/clean-room.md](docs/clean-room.md).
 
 ## Issues
 

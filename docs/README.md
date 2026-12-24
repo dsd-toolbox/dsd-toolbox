@@ -9,7 +9,7 @@ says which tool does which job.
 
 ## Use
 
-- **[Developer guide](developer-guide.md)**: which library for which task, with a tested example
+- **[Developer guide](developer-guide.md)**: which library for which task, with one example
 
 ## Reference
 
