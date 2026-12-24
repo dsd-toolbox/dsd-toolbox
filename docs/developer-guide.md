@@ -49,7 +49,7 @@ curl -fsSLo album.iso https://github.com/dsd-toolbox/sacdfs/raw/main/tests/corpu
 cargo new -q guide
 cd guide
 # facts:release source=crates name=scarletbook fmt="cargo add -q scarletbook@={version}"
-cargo add -q scarletbook@=1.4.0
+cargo add -q scarletbook@=1.5.0
 # /facts
 # facts:release source=crates name=dsd2pcm fmt="cargo add -q dsd2pcm@={version}"
 cargo add -q dsd2pcm@=0.3.2
