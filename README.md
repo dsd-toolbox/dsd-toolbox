@@ -14,23 +14,24 @@ It runs on a NAS, on Linux, on Windows and on macOS. It shows each ISO file as a
 tracks, and your player plays them. The ISO files are not changed. The sacdfs page lists the
 NAS systems and has the steps for each.
 
-The words: **DSD** is the kind of audio on an SACD. **DSD64** is its rate on the disc; DSD128,
-DSD256 and so on are multiples of it. **DSF** is a file format for DSD. **PCM** is the kind of
-audio on a CD; **WAV** and **FLAC** are file formats for it. A **DAC** is the device that turns
-either into sound.
+The words: an **ISO file** is a copy of a whole disc in one file. **DSD** is the kind of audio
+on an SACD. **DSD64** is the normal SACD rate; DSD128 is twice as fast, DSD256 four times. **DSF** is a file format for DSD. **PCM** is the kind of
+audio on a CD; **WAV** and **FLAC** are file formats for it. A **DAC** turns
+digital audio into sound.
 
 | You want to | Do this |
 |---|---|
 | Play the discs on a player or DAC that plays DSD | sacdfs shows every track as a DSF file. Play those |
 | Play the discs on a player that cannot play DSD | sacdfs also shows every track as a WAV file. Play those |
-| Get DSD128, DSD256 or DSD512 while you play | Start sacdfs with its `--upsample` option. Your DAC must accept the rate |
+| Get DSD128, DSD256 or DSD512 while you play | Start sacdfs with `--upsample dsd256` ([how](https://github.com/dsd-toolbox/sacdfs/blob/main/docs/user-guide.md#dsd128-dsd256-and-dsd512---upsample)). Check that your DAC supports the rate |
 | Keep single tracks as files | Copy them out of the folder that sacdfs shows |
 | Turn DSF files into WAV or FLAC files | [dsd2pcm](https://github.com/dsd-toolbox/dsd2pcm-rs#quick-start), one command for each file |
 | Turn DSF, WAV or FLAC files into DSD128 up to DSD1024 files | [dsd-upsample](https://github.com/dsd-toolbox/dsd-upsample-rs#quick-start), one command for a file or a folder |
 
 <!-- TODO-RELEASE: "WAV or FLAC" holds from dsd2pcm 0.3.3 on; the 0.3.1 downloads write WAV only. -->
 
-sacdfs already contains what it needs: you do not install the other tools for it.
+You do not need to install the other tools to use sacdfs. The tools under "For developers"
+below are not for listening.
 
 ## Projects
 
