@@ -377,7 +377,7 @@ audioproof measures a DSD to PCM decoder (class A), a PCM to DSD modulator (clas
 <!-- docs-run: skip="the example below runs the same lines" -->
 ```sh
 # facts:install kind=download repo=dsd-toolbox/audioproof asset=x86_64-unknown-linux-gnu
-curl -LO https://github.com/dsd-toolbox/audioproof/releases/download/v0.2.1/audioproof-0.2.0-x86_64-unknown-linux-gnu.tar.gz
+curl -LO https://github.com/dsd-toolbox/audioproof/releases/download/v0.2.1/audioproof-0.2.1-x86_64-unknown-linux-gnu.tar.gz
 # /facts
 tar xzf audioproof-*-x86_64-unknown-linux-gnu.tar.gz
 install -Dm755 audioproof-*-x86_64-unknown-linux-gnu/audioproof ~/.local/bin/audioproof
@@ -393,7 +393,7 @@ A device is any command that takes `{input}` and writes `{output}`. This suite m
 ```sh
 cargo install --quiet --locked dsd2pcm-cli --root ~/.local
 # facts:install kind=download repo=dsd-toolbox/audioproof asset=x86_64-unknown-linux-gnu
-curl -LO https://github.com/dsd-toolbox/audioproof/releases/download/v0.2.1/audioproof-0.2.0-x86_64-unknown-linux-gnu.tar.gz
+curl -LO https://github.com/dsd-toolbox/audioproof/releases/download/v0.2.1/audioproof-0.2.1-x86_64-unknown-linux-gnu.tar.gz
 # /facts
 tar xzf audioproof-*-x86_64-unknown-linux-gnu.tar.gz
 install -Dm755 audioproof-*-x86_64-unknown-linux-gnu/audioproof ~/.local/bin/audioproof
