@@ -1,97 +1,51 @@
 # Quality
 
-The standard the DSD Toolbox projects are held to, and how anyone can check it. The aim is that
-other projects adopt these libraries because they are correct, accurate, secure and stable, and
-this page shows where the evidence is rather than asking for trust. Each project's own
-documents have the detail and win over this page. The shared process is in
-[docs/ci-cd.md](docs/ci-cd.md).
+What the DSD Toolbox projects check before a release, where each project shows its figures,
+and how you can check a download yourself. Each project's own quality page has the detail and
+wins over this page.
 
-## The standard
+## What the projects check
 
-Careless code does not ship. Every release has a written test plan that is run end to end, with
-byte-identity and golden checks against the previous release and against reference output,
-fuzzing, sanitizers and leak soaks, and corpora of real files. Every Quick start and every
-command in the documentation is run on the release it describes. Audio measurements can be
-reproduced with [audioproof](https://github.com/dsd-toolbox/audioproof), whose own accuracy is
-documented. An independent security review can stop a release. Known limits are written down,
-not hidden.
+- **The audio is the disc's audio.** sacdfs compares the tracks it shows for the test images
+  with stored checksums, on every change.
+- **Conversions are measured.** dsd2pcm and dsd-upsample measure their output with
+  [audioproof](https://github.com/dsd-toolbox/audioproof) for every release candidate and
+  compare it with the release before. A figure that got worse stops the release until it is
+  explained.
+- **Hostile input.** Every image and file is treated as untrusted. The readers are fuzzed.
+- **Figures have conditions.** A published figure names the signal, the level, the rate and,
+  for speed, the processor. Where no job measures a figure again for each release, the page
+  says when it was measured and with which version.
 
-## Evidence by project
+## Where the figures are
 
-"Being added" means the page does not exist yet. A dash means the check does not apply.
+| Project | Quality page | Security policy |
+|---|---|---|
+| sacdfs | [quality](https://github.com/dsd-toolbox/sacdfs/blob/main/docs/quality/README.md) | [SECURITY.md](https://github.com/dsd-toolbox/sacdfs/blob/main/SECURITY.md) |
+| dsd2pcm-rs | [quality](https://github.com/dsd-toolbox/dsd2pcm-rs/blob/main/docs/quality.md) | [SECURITY.md](https://github.com/dsd-toolbox/dsd2pcm-rs/blob/main/SECURITY.md) |
+| dsd-upsample-rs | [quality](https://github.com/dsd-toolbox/dsd-upsample-rs/blob/main/docs/quality.md) | [SECURITY.md](https://github.com/dsd-toolbox/dsd-upsample-rs/blob/main/SECURITY.md) |
+| audioproof | [accuracy](https://github.com/dsd-toolbox/audioproof/blob/main/docs/accuracy.md) | [SECURITY.md](https://github.com/dsd-toolbox/audioproof/blob/main/SECURITY.md) |
+| scarletbook-rs | see its [README](https://github.com/dsd-toolbox/scarletbook-rs#readme) | [SECURITY.md](https://github.com/dsd-toolbox/scarletbook-rs/blob/main/SECURITY.md) |
 
-| Project | Release test plan | CI checks | Fuzzing | Performance | Audio quality | Security |
-|---|---|---|---|---|---|---|
-| [sacdfs](https://github.com/dsd-toolbox/sacdfs) | [test plan](https://github.com/dsd-toolbox/sacdfs/blob/main/docs/test-plan.md) | [ci.yml](https://github.com/dsd-toolbox/sacdfs/blob/main/.github/workflows/ci.yml) | yes: [fuzz/README.md](https://github.com/dsd-toolbox/sacdfs/blob/main/fuzz/README.md) | [performance](https://github.com/dsd-toolbox/sacdfs/blob/main/docs/performance.md) | [PCM quality](https://github.com/dsd-toolbox/sacdfs/blob/main/docs/pcm-quality.md) | [SECURITY.md](https://github.com/dsd-toolbox/sacdfs/blob/main/SECURITY.md) |
-| [pysacd](https://github.com/dsd-toolbox/pysacd) | being added | [ci.yml](https://github.com/dsd-toolbox/pysacd/blob/master/.github/workflows/ci.yml), [development](https://github.com/dsd-toolbox/pysacd/blob/master/docs/development.md) | yes: [fuzz.yml](https://github.com/dsd-toolbox/pysacd/blob/master/.github/workflows/fuzz.yml) | [performance](https://github.com/dsd-toolbox/pysacd/blob/master/docs/performance.md) | – | [SECURITY.md](https://github.com/dsd-toolbox/pysacd/blob/master/SECURITY.md) |
-| [beets‑pysacd](https://github.com/dsd-toolbox/beets-pysacd) | being added | [ci.yml](https://github.com/dsd-toolbox/beets-pysacd/blob/main/.github/workflows/ci.yml) | yes: [fuzz.yml](https://github.com/dsd-toolbox/beets-pysacd/blob/main/.github/workflows/fuzz.yml) | – | – | [SECURITY.md](https://github.com/dsd-toolbox/beets-pysacd/blob/main/SECURITY.md) |
-| [scarletbook‑rs](https://github.com/aclater/scarletbook-rs) | being added | [ci.yml](https://github.com/aclater/scarletbook-rs/blob/main/.github/workflows/ci.yml) | yes: [fuzz/README.md](https://github.com/aclater/scarletbook-rs/blob/main/fuzz/README.md) | [performance](https://github.com/aclater/scarletbook-rs/blob/main/docs/performance.md) | – | [SECURITY.md](https://github.com/aclater/scarletbook-rs/blob/main/SECURITY.md) |
-| [dsd2pcm‑rs](https://github.com/dsd-toolbox/dsd2pcm-rs) | being added; [testing](https://github.com/dsd-toolbox/dsd2pcm-rs/blob/main/docs/testing.md) covers soaks, leaks, Miri and TSan | [ci.yml](https://github.com/dsd-toolbox/dsd2pcm-rs/blob/main/.github/workflows/ci.yml) | yes: [fuzzing](https://github.com/dsd-toolbox/dsd2pcm-rs/blob/main/docs/fuzzing.md) | [performance](https://github.com/dsd-toolbox/dsd2pcm-rs/blob/main/docs/performance.md) | being added | [SECURITY.md](https://github.com/dsd-toolbox/dsd2pcm-rs/blob/main/SECURITY.md) |
-| [audioproof](https://github.com/dsd-toolbox/audioproof) | [release](https://github.com/dsd-toolbox/audioproof/blob/main/docs/release.md) | [ci.yml](https://github.com/dsd-toolbox/audioproof/blob/main/.github/workflows/ci.yml), [what runs when](https://github.com/dsd-toolbox/audioproof/blob/main/docs/ci.md) | yes: [fuzz](https://github.com/dsd-toolbox/audioproof/tree/main/fuzz) | [performance](https://github.com/dsd-toolbox/audioproof/blob/main/docs/performance.md) | [accuracy](https://github.com/dsd-toolbox/audioproof/blob/main/docs/accuracy.md), [footprint](https://github.com/dsd-toolbox/audioproof/blob/main/docs/footprint.md) | [SECURITY.md](https://github.com/dsd-toolbox/audioproof/blob/main/SECURITY.md) |
-| [sacd‑spec](https://github.com/aclater/sacd-spec) | – (no code; [corpus](https://github.com/aclater/sacd-spec/blob/main/corpus/README.md)) | [docs-links.yml](https://github.com/aclater/sacd-spec/blob/main/.github/workflows/docs-links.yml) | – | – | – | [SECURITY.md](https://github.com/aclater/sacd-spec/blob/main/SECURITY.md) |
+<!-- TODO-RELEASE: the quality page links of dsd2pcm-rs and dsd-upsample-rs exist once their documentation branches are merged. -->
 
-audioproof follows the published practice of
-[Archimago](https://archimago.blogspot.com/),
-[Audio Science Review](https://www.audiosciencereview.com/) and
-[Stereophile](https://www.stereophile.com/content/measurements-maps-precision), and records its own
-measurement floor with every result, so a good device is not hidden by the tool.
+## Check a download
 
-## Check it yourself
+Every release file has a SHA-256 checksum and a build attestation. The checksum shows the
+download is complete. The attestation shows that the project's release workflow built the
+file from the tagged source. You need the [GitHub CLI](https://cli.github.com), signed in.
 
-1. **A release is what the project built.** Download a file and verify its checksum and build
-   attestation. This example is dsd2pcm-rs 0.1.1; `--deny-self-hosted-runners` rejects anything
-   not built on a GitHub-hosted runner.
+<!-- docs-run: skip="gh needs a signed-in GitHub token, which docs-run never passes to a container" -->
+```sh
+gh release download v0.3.1 -R dsd-toolbox/dsd2pcm-rs -p 'dsd2pcm-0.3.1-x86_64-linux.tar.gz*'
+sha256sum -c dsd2pcm-0.3.1-x86_64-linux.tar.gz.sha256
+gh attestation verify dsd2pcm-0.3.1-x86_64-linux.tar.gz -R dsd-toolbox/dsd2pcm-rs
+```
 
-   <!-- docs-run: skip="gh needs a signed-in GitHub token, which docs-run never passes to a container" -->
-   ```sh
-   gh release download v0.1.1 -R dsd-toolbox/dsd2pcm-rs -p 'dsd2pcm-0.1.1-x86_64-linux.tar.gz*'
-   sha256sum -c dsd2pcm-0.1.1-x86_64-linux.tar.gz.sha256
-   gh attestation verify dsd2pcm-0.1.1-x86_64-linux.tar.gz -R dsd-toolbox/dsd2pcm-rs \
-     --signer-workflow dsd-toolbox/dsd2pcm-rs/.github/workflows/release.yml \
-     --source-ref refs/tags/v0.1.1 --deny-self-hosted-runners
-   ```
-
-2. **Reproduce the measurements.** This measures audioproof's own reference modulator at DSD64. The result is one file
-   with every figure, the floor of the tool itself among them:
-
-   <!-- docs-run: expect="^wrote report/results.json" expect="audioproof {version}" -->
-   ```sh
-   # facts:install kind=download repo=dsd-toolbox/audioproof asset=x86_64-unknown-linux-gnu
-   curl -LO https://github.com/dsd-toolbox/audioproof/releases/download/v0.2.0/audioproof-0.2.0-x86_64-unknown-linux-gnu.tar.gz
-   # /facts
-   tar xzf audioproof-*-x86_64-unknown-linux-gnu.tar.gz
-   install -Dm755 audioproof-*-x86_64-unknown-linux-gnu/audioproof ~/.local/bin/audioproof
-   audioproof --version
-   audioproof quick reference --class B
-   ```
-
-3. **Run a project's tests.** For example dsd2pcm-rs, which checks its output against its
-   reference filters at every SIMD level:
-
-   <!-- docs-run: skip="builds and tests a whole project; that project's own CI runs it" -->
-   ```sh
-   git clone https://github.com/dsd-toolbox/dsd2pcm-rs
-   cd dsd2pcm-rs
-   cargo test --release --workspace
-   ```
-
-4. **Read the plan, then the CI.** Each plan in the table says what is run before a release;
-   the workflow links show what runs on every change.
-
-## Known limits
-
-Each project says what it does not do and how it behaves at the edges:
-
-- [sacdfs limits](https://github.com/dsd-toolbox/sacdfs/blob/main/docs/limits.md) and
-  [PCM quality](https://github.com/dsd-toolbox/sacdfs/blob/main/docs/pcm-quality.md)
-- [pysacd security and hostile images](https://github.com/dsd-toolbox/pysacd/blob/master/docs/security.md)
-- [scarletbook-rs stability](https://github.com/aclater/scarletbook-rs/blob/main/docs/stability.md)
-- [dsd2pcm-rs robustness](https://github.com/dsd-toolbox/dsd2pcm-rs/blob/main/docs/design.md#robustness)
-- [audioproof methodology limits](https://github.com/dsd-toolbox/audioproof/blob/main/docs/methodology-limits.md) and [reference floor](https://github.com/dsd-toolbox/audioproof/blob/main/docs/footprint.md#the-reference-floor)
-- [sacd-spec validation and limits](https://github.com/aclater/sacd-spec/blob/main/spec/07-validation-and-limits.md)
+*You should see* `dsd2pcm-0.3.1-x86_64-linux.tar.gz: OK` after the second command. The third
+command must end without an error. The same three steps work for every file of every project.
 
 ## See also
 
-- [CI/CD](docs/ci-cd.md): how changes are reviewed and releases are built and published
 - [Security](SECURITY.md): how to report a vulnerability
-- [Releases](RELEASES.md): what each version line brought
+- [Developer guide](docs/developer-guide.md)
