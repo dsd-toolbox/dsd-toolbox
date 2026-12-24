@@ -182,9 +182,9 @@ command = "dsd2pcm {input} {output} --rate 176400"
   low in `results.json` and `results.csv`. The
   [changelog](https://github.com/dsd-toolbox/audioproof/blob/main/CHANGELOG.md) names the
   figures and how to correct them.
-- For a DSD to PCM converter with an output of 88.2 kHz or more, the filter type, ringing,
-  cut-off and group delay read "not measurable". The noise of the test signal hides them, so
-  do not quote or compare such figures from other sources.
+- In 0.2.1, do not use the ringing, group delay and filter corners of a DSD to PCM converter
+  (`impulse`, `group_delay_us`, `filter_summary`). They can be noise of the test signal,
+  also where a number stands.
 
 Reference: the project's [README](https://github.com/dsd-toolbox/audioproof#readme) and its
 [options page](https://github.com/dsd-toolbox/audioproof/blob/main/docs/options.md).
