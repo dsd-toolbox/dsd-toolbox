@@ -26,9 +26,63 @@ RELEASES.md".
 
 ## sacdfs
 
+### 0.12 line
+
+Tag corrections beside the image, replaced images without a restart, and shares that ask for a login.
+
+**0.12.0** (2026-12-24):
+
+- **Before you update a container:** it no longer starts with its shares open to every client. Set
+  `SMB_USER` with a password, or `SMB_GUEST=1`, and `NFS_CLIENTS` first. `install.sh` sets a user and
+  a password when it is run again.
+- A foobar2000 metabase file next to an image (`Album.xml` for `Album.iso`) corrects the tags sacdfs
+  serves for that disc. sacdfs only reads it; the audio is never touched.
+- An image that is replaced while sacdfs runs is picked up without a restart. With `sacdfs-nfs`, and so
+  on a Mac, one that is overwritten in place still needs a restart.
+- Images on a drive or share that hangs no longer keep other folders from opening.
+
+Release: [0.12.0](https://github.com/dsd-toolbox/sacdfs/releases/tag/v0.12.0) (2026-12-24).
+
+### 0.11 line
+
+The upsampled view on more systems, and one mount for the whole library.
+
+**0.11.1** (2026-12-19): the upsampled view also offers DSD512, stereo only and off unless asked for.
+Release: [0.11.1](https://github.com/dsd-toolbox/sacdfs/releases/tag/v0.11.1) (2026-12-19).
+
+**0.11.0** (2026-12-15):
+
+- `--areas stereo|multichannel|both` shows one area of each disc.
+- `--sidecars all` shows every folder and file of the source, so that one read-only mount can serve
+  SACD images and FLAC or MP3 albums together.
+- The upsampled view works on Linux aarch64 and on Windows x86-64 too.
+- A Windows setup installs WinFsp and sacdfs in one step.
+- Albums start sooner on a slow NAS.
+
+Release: [0.11.0](https://github.com/dsd-toolbox/sacdfs/releases/tag/v0.11.0) (2026-12-15).
+
+### 0.10 line
+
+The upsampled view, and an apt repository.
+
+- **0.10.4** (2026-12-09): the apt repository for Debian and Ubuntu is published. `sacdfs-nfs` refuses
+  more kinds of malformed network input.
+- **0.10.3** (2026-12-08): a security update of the JSON library.
+- **0.10.2** (2026-12-07): the background lookup can identify discs by audio fingerprint
+  (`--musicbrainz=acoustid`, with your own AcoustID key).
+- **0.10.1** (2026-12-04) was tagged but never published; its changes are in 0.10.2.
+- **0.10.0** (2026-11-30): `--upsample dsd128,dsd256` shows each disc's stereo area also as DSD at a
+  higher rate. Off unless asked for.
+
+Release: [0.10.4](https://github.com/dsd-toolbox/sacdfs/releases/tag/v0.10.4) (2026-12-09).
+
 ### 0.9 line
 
-WAV by dsd2pcm 0.2, and a quality comparison with every release.
+WAV by dsd2pcm 0.2, and less privilege once mounted.
+
+**0.9.1** (2026-11-27): once it has mounted, sacdfs gives up `CAP_SYS_ADMIN` and filters the system
+calls it never needs. Seeks are faster.
+Release: [0.9.1](https://github.com/dsd-toolbox/sacdfs/releases/tag/v0.9.1) (2026-11-27).
 
 **0.9.0** (2026-11-25): the default WAV output changes. The conversion behind the WAV files is now
 dsd2pcm 0.2, with `--pcm-filter precise|fast`; `precise` is the default and measures 141.9 to
