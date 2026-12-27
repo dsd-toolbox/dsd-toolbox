@@ -54,16 +54,20 @@ for listening.
 | Project | What it does | Latest |
 |---|---|---|
 | [scarletbook-rs](https://github.com/dsd-toolbox/scarletbook-rs) | Clean-room Rust and C library that reads SACD images, decodes DST, and lays out DSF and DSDIFF files. Written only from sacd-spec | <!-- facts:release repo=dsd-toolbox/scarletbook-rs fmt="[{version}]({url})" -->[1.5.0](https://github.com/dsd-toolbox/scarletbook-rs/releases/tag/v1.5.0)<!-- /facts --> |
-| [audioproof](https://github.com/dsd-toolbox/audioproof) | Rust library and command line tool that checks the audio quality of DSD and PCM converters in CI. For developers, not an end-user program, with no guided front end. Formerly dsd-measure | <!-- facts:release repo=dsd-toolbox/audioproof fmt="[{version}]({url})" -->[0.4.0](https://github.com/dsd-toolbox/audioproof/releases/tag/v0.4.0)<!-- /facts --> |
+| [audioproof](https://github.com/dsd-toolbox/audioproof) | Rust library and command line tool that checks the audio quality of DSD and PCM converters in CI. Its name was dsd-measure until December 2026 | <!-- facts:release repo=dsd-toolbox/audioproof fmt="[{version}]({url})" -->[0.4.0](https://github.com/dsd-toolbox/audioproof/releases/tag/v0.4.0)<!-- /facts --> |
 | [sacd-spec](https://github.com/dsd-toolbox/sacd-spec) | Clean-room specification of the SACD disc format, with a conformance corpus of test images and expected results | <!-- facts:release repo=dsd-toolbox/sacd-spec fmt="[{version}]({url})" empty="no releases" -->no releases<!-- /facts --> |
 | [pysacd](https://github.com/dsd-toolbox/pysacd) | Extracts and converts SACD images (and PS3 SACD Ripper servers) to DSF, DFF, WAV or FLAC from Python, and includes `pysacd-extract`. In maintenance: fixes only; dsdbox is to replace it | <!-- facts:release repo=dsd-toolbox/pysacd fmt="[{version}]({url})" -->[0.6.0](https://github.com/dsd-toolbox/pysacd/releases/tag/v0.6.0)<!-- /facts --> |
 
-Both `sacd-spec` and `scarletbook-rs` now live in the `dsd-toolbox` organisation.
 `scarletbook-rs` is written only from `sacd-spec`, so that the permissively licensed library is
 not derived from GPL code. If you contribute to `sacd-spec` or `scarletbook-rs`, work from
 `sacd-spec` only and do not read this repository or the other DSD Toolbox repositories
 ([clean room rules](docs/clean-room.md) and
 [scarletbook-rs CLEANROOM.md](https://github.com/dsd-toolbox/scarletbook-rs/blob/main/CLEANROOM.md)).
+
+### Related
+
+[chiltuipa](https://github.com/chiltuipa/chiltuipa) is a music player for the terminal, by the same people. Its automated
+checks measure the sound with audioproof.
 
 ### Retired
 

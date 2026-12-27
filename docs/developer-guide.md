@@ -52,10 +52,10 @@ cd guide
 cargo add -q scarletbook@=1.5.0
 # /facts
 # facts:release source=crates name=dsd2pcm fmt="cargo add -q dsd2pcm@={version}"
-cargo add -q dsd2pcm@=0.3.2
+cargo add -q dsd2pcm@=0.3.5
 # /facts
 # facts:release source=crates name=dsd-upsample fmt="cargo add -q dsd-upsample@={version}"
-cargo add -q dsd-upsample@=0.3.1
+cargo add -q dsd-upsample@=0.4.2
 # /facts
 cat > src/main.rs <<'EOF'
 use std::{fs::File, io::BufReader, path::Path};
