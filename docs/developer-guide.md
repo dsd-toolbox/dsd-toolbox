@@ -21,7 +21,7 @@ reference.
 | Library | Task | Languages | Get it | Licence |
 |---|---|---|---|---|
 | [scarletbook](https://github.com/dsd-toolbox/scarletbook-rs#readme) | Read an SACD image: table of contents, text, tracks, DST decoding, DSF and DFF layout | Rust, C | `cargo add scarletbook` | MIT OR Apache-2.0 |
-| [dsd2pcm](https://github.com/dsd-toolbox/dsd2pcm-rs#readme) | DSD64, DSD128 or DSD256 to 24-bit PCM; read and write DSF, DFF and WAV | Rust, C | `cargo add dsd2pcm` | MIT OR Apache-2.0 |
+| [dsd2pcm](https://github.com/dsd-toolbox/dsd2pcm-rs#readme) | DSD64, DSD128 or DSD256 to 24-bit or 32-bit float PCM; read and write DSF, DFF and WAV | Rust, C | `cargo add dsd2pcm` | MIT OR Apache-2.0 |
 | [dsd-upsample](https://github.com/dsd-toolbox/dsd-upsample-rs#readme) | PCM or DSD to DSD64 up to DSD1024, as files or block by block for a player | Rust, C | `cargo add dsd-upsample` | MIT OR Apache-2.0 |
 | [audioproof](https://github.com/dsd-toolbox/audioproof#readme) | Measure a converter and fail a CI job when it gets worse | Rust, command line | [release archive](https://github.com/dsd-toolbox/audioproof/releases/latest) | MIT OR Apache-2.0 |
 
@@ -52,10 +52,10 @@ cd guide
 cargo add -q scarletbook@=1.5.0
 # /facts
 # facts:release source=crates name=dsd2pcm fmt="cargo add -q dsd2pcm@={version}"
-cargo add -q dsd2pcm@=0.3.2
+cargo add -q dsd2pcm@=0.3.5
 # /facts
 # facts:release source=crates name=dsd-upsample fmt="cargo add -q dsd-upsample@={version}"
-cargo add -q dsd-upsample@=0.3.1
+cargo add -q dsd-upsample@=0.4.2
 # /facts
 cat > src/main.rs <<'EOF'
 use std::{fs::File, io::BufReader, path::Path};
