@@ -21,7 +21,7 @@ reference.
 | Library | Task | Languages | Get it | Licence |
 |---|---|---|---|---|
 | [scarletbook](https://github.com/dsd-toolbox/scarletbook-rs#readme) | Read an SACD image: table of contents, text, tracks, DST decoding, DSF and DFF layout | Rust, C | `cargo add scarletbook` | MIT OR Apache-2.0 |
-| [dsd2pcm](https://github.com/dsd-toolbox/dsd2pcm-rs#readme) | DSD64, DSD128 or DSD256 to 24-bit PCM; read and write DSF, DFF and WAV | Rust, C | `cargo add dsd2pcm` | MIT OR Apache-2.0 |
+| [dsd2pcm](https://github.com/dsd-toolbox/dsd2pcm-rs#readme) | DSD64, DSD128 or DSD256 to 24-bit or 32-bit float PCM; read and write DSF, DFF and WAV | Rust, C | `cargo add dsd2pcm` | MIT OR Apache-2.0 |
 | [dsd-upsample](https://github.com/dsd-toolbox/dsd-upsample-rs#readme) | PCM or DSD to DSD64 up to DSD1024, as files or block by block for a player | Rust, C | `cargo add dsd-upsample` | MIT OR Apache-2.0 |
 | [audioproof](https://github.com/dsd-toolbox/audioproof#readme) | Measure a converter and fail a CI job when it gets worse | Rust, command line | [release archive](https://github.com/dsd-toolbox/audioproof/releases/latest) | MIT OR Apache-2.0 |
 

@@ -2,6 +2,7 @@
 
 # Clean room
 
+Both `sacd-spec` and `scarletbook-rs` live in the `dsd-toolbox` organisation.
 scarletbook-rs, the library that reads SACD images and decodes DST, has a permissive licence
 (MIT OR Apache-2.0). So it must not be derived from the GPL programs that read the SACD
 format. It is written by contributors who have read only sacd-spec, and sacd-spec is written
